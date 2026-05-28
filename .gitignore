@@ -1,0 +1,7 @@
+# Arquivos desnecessários
+index2.html
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini

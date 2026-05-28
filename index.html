@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Calendário Cond.">
+<meta name="theme-color" content="#0B2D6E">
+<title>Calendário Condominial | Alternativa Serviços</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue:       #0B2D6E;
+  --blue-mid:   #1A4B9E;
+  --blue-light: #2a60c8;
+  --blue-pale:  #EEF2FA;
+  --orange:     #F05A28;
+  --orange-lt:  #FF7D52;
+  --orange-pale:#FFF3EE;
+  --bg:         #EEF2F7;
+  --white:      #FFFFFF;
+  --text:       #0B1F4A;
+  --muted:      #607090;
+  --border:     rgba(11,45,110,0.12);
+  --shadow:     0 4px 20px rgba(11,45,110,0.09);
+  --shadow-lg:  0 16px 48px rgba(11,45,110,0.16);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-top:    env(safe-area-inset-top, 0px);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;padding-bottom:calc(64px + var(--safe-bottom));}
+
+/* ─── HEADER ─────────────────────────────── */
+header{background:var(--blue);padding:0 1.5rem;padding-top:var(--safe-top);position:sticky;top:0;z-index:200;box-shadow:0 2px 24px rgba(0,0,0,0.25);}
+.header-inner{max-width:1300px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:60px;}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.logo-badge{width:38px;height:38px;background:var(--orange);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.logo-text{color:#fff;line-height:1.15;}
+.logo-text strong{display:block;font-family:'Barlow Condensed',sans-serif;font-size:1.05rem;letter-spacing:0.04em;text-transform:uppercase;}
+.logo-text span{font-size:0.58rem;color:rgba(255,255,255,0.6);letter-spacing:0.1em;text-transform:uppercase;}
+.header-nav{display:flex;gap:8px;align-items:center;}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:8px;font-family:'Plus Jakarta Sans',sans-serif;font-size:0.85rem;font-weight:600;cursor:pointer;border:none;transition:all 0.2s;text-decoration:none;min-height:44px;justify-content:center;}
+.btn-ghost{background:rgba(255,255,255,0.1);color:#fff;border:1px solid rgba(255,255,255,0.2);}
+.btn-ghost:hover{background:rgba(255,255,255,0.18);}
+.btn-orange{background:var(--orange);color:#fff;}
+.btn-orange:hover,.btn-orange:active{background:var(--orange-lt);}
+.btn-blue{background:var(--blue);color:#fff;}
+.btn-outline-blue{background:transparent;color:var(--blue);border:2px solid var(--blue);}
+.btn-outline-blue:hover{background:var(--blue);color:#fff;}
+.btn-sm{padding:7px 13px;font-size:0.78rem;min-height:38px;}
+.btn-full{width:100%;justify-content:center;padding:14px;}
+.btn-icon{width:44px;height:44px;padding:0;border-radius:10px;}
+
+/* ─── BOTTOM NAV (mobile) ─────────────────── */
+.bottom-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--blue);z-index:300;padding-bottom:var(--safe-bottom);box-shadow:0 -4px 20px rgba(0,0,0,0.25);}
+.bottom-nav-inner{display:flex;height:64px;}
+.bnav-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;color:rgba(255,255,255,0.5);border:none;background:transparent;font-family:'Plus Jakarta Sans',sans-serif;transition:color 0.2s;padding:8px 0;}
+.bnav-item.active{color:#fff;}
+.bnav-item.active .bnav-icon{background:var(--orange);border-radius:10px;}
+.bnav-icon{width:36px;height:28px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;transition:all 0.2s;}
+.bnav-label{font-size:0.6rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;}
+
+/* ─── VIEWS ──────────────────────────────── */
+.view{display:none;flex:1;}
+.view.active{display:block;}
+.container{max-width:1300px;margin:0 auto;padding:1.25rem 1rem;}
+@media(min-width:769px){.container{padding:2rem;}}
+
+/* ─── PAGE TITLE BAR (compacto) ──────────────── */
+.page-title-bar{background:linear-gradient(135deg,var(--blue) 0%,var(--blue-mid) 100%);padding:0.85rem 1.25rem;border-bottom:2px solid rgba(255,255,255,0.08);}
+.page-title-inner{max-width:1300px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.65rem;}
+.page-title-text{font-family:'Barlow Condensed',sans-serif;font-size:1.2rem;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;color:#fff;line-height:1.1;}
+.page-title-text span{color:var(--orange);}
+.page-title-sub{font-size:0.6rem;color:rgba(255,255,255,0.45);margin-top:2px;letter-spacing:0.07em;text-transform:uppercase;}
+.page-title-stats{display:flex;gap:1.2rem;}
+.ptstat strong{display:block;font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;font-weight:700;color:var(--orange);line-height:1;}
+.ptstat span{font-size:0.57rem;color:rgba(255,255,255,0.45);text-transform:uppercase;letter-spacing:0.08em;}
+
+/* ─── MINI CALENDAR WIDGET ───────────────────── */
+.mini-cal-card{background:var(--white);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;border:1px solid var(--border);margin-bottom:1rem;}
+.mini-cal-hd{display:flex;align-items:center;justify-content:space-between;padding:0.6rem 0.8rem;background:var(--blue);}
+.mini-cal-month{font-family:'Barlow Condensed',sans-serif;font-size:0.9rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#fff;}
+.mini-cal-nbtn{background:rgba(255,255,255,0.15);border:none;width:24px;height:24px;border-radius:6px;cursor:pointer;color:#fff;font-size:0.75rem;display:flex;align-items:center;justify-content:center;transition:all 0.15s;line-height:1;flex-shrink:0;}
+.mini-cal-nbtn:hover,.mini-cal-nbtn:active{background:var(--orange);}
+.mini-cal-body{padding:0.55rem 0.6rem 0.7rem;}
+.mini-cal-wds{display:grid;grid-template-columns:repeat(7,1fr);margin-bottom:2px;}
+.mini-cal-wd{text-align:center;font-size:0.56rem;font-weight:700;color:var(--muted);padding:3px 0;letter-spacing:0.03em;}
+.mini-cal-days{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;}
+.mcd{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-height:28px;border-radius:6px;cursor:default;gap:2px;padding:3px 1px;transition:background 0.12s;}
+.mcd.has-ev{cursor:pointer;background:rgba(240,90,40,0.11);outline:1.5px solid rgba(240,90,40,0.32);border-radius:6px;}
+.mcd.has-ev .mcd-n{color:var(--orange);font-weight:800;}
+.mcd.has-ev:hover{background:var(--orange-pale);outline-color:var(--orange);}
+.mcd.selected{background:var(--blue-pale);outline:1.5px solid var(--blue-light);}
+.mcd.today .mcd-n{background:var(--orange);color:#fff;border-radius:50%;}
+.mcd-n{width:19px;height:19px;display:flex;align-items:center;justify-content:center;font-size:0.66rem;font-weight:600;color:var(--text);}
+.mcd.empty .mcd-n{color:transparent;}
+.mcd-d{width:5px;height:5px;background:var(--orange);border-radius:50%;}
+
+/* ─── LAYOUT DUAS COLUNAS ─────────────────────── */
+.cal-layout{display:flex;flex-direction:column;}
+.cal-sidebar{width:100%;}
+.cal-main{flex:1;min-width:0;}
+
+/* ─── FILTERS ────────────────────────────── */
+.filter-bar{background:var(--white);border-bottom:1px solid var(--border);padding:0 1rem;position:sticky;top:60px;z-index:100;box-shadow:0 2px 8px rgba(11,45,110,0.06);}
+.filter-inner{max-width:1300px;margin:0 auto;display:flex;align-items:center;gap:5px;overflow-x:auto;padding:10px 0;scrollbar-width:none;}
+.filter-inner::-webkit-scrollbar{display:none;}
+.filter-btn{padding:7px 13px;border-radius:20px;border:1px solid var(--border);background:var(--white);font-size:0.75rem;font-weight:600;cursor:pointer;transition:all 0.2s;white-space:nowrap;font-family:'Plus Jakarta Sans',sans-serif;color:var(--muted);min-height:34px;}
+.filter-btn:active{transform:scale(0.97);}
+.filter-btn.active{background:var(--orange);color:#fff;border-color:var(--orange);}
+
+/* ─── CALENDAR NAV ───────────────────────── */
+.cal-nav{display:flex;align-items:center;justify-content:space-between;margin:1rem 0 0.75rem;}
+.cal-nav-title{font-family:'Barlow Condensed',sans-serif;font-size:1.4rem;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:var(--blue);}
+.cal-nav-btns{display:flex;gap:6px;}
+.cal-nav-btns button{background:var(--white);border:1px solid var(--border);width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:1rem;transition:all 0.2s;box-shadow:var(--shadow);}
+.cal-nav-btns button:active{background:var(--blue);color:white;border-color:var(--blue);transform:scale(0.95);}
+
+/* ─── CALENDAR GRID ──────────────────────── */
+.calendar-wrap{background:var(--white);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;margin-bottom:1.5rem;}
+.cal-weekdays{display:grid;grid-template-columns:repeat(7,1fr);background:var(--blue);}
+.cal-wd{padding:9px 2px;text-align:center;font-size:0.65rem;font-weight:700;color:rgba(255,255,255,0.65);text-transform:uppercase;letter-spacing:0.06em;}
+.cal-days{display:grid;grid-template-columns:repeat(7,1fr);}
+.cal-day{min-height:72px;border-right:1px solid var(--border);border-bottom:1px solid var(--border);padding:5px 4px;transition:background 0.15s;cursor:pointer;}
+.cal-day:nth-child(7n){border-right:none;}
+.cal-day.empty{background:var(--bg);cursor:default;}
+.cal-day:not(.empty):active{background:var(--blue-pale);}
+.cal-day.today .day-num{background:var(--orange);color:#fff;border-radius:50%;}
+.day-num{width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:0.78rem;font-weight:600;color:var(--muted);margin-bottom:3px;}
+.ev-dots{display:flex;flex-direction:column;gap:2px;overflow:hidden;}
+.ev-dot{font-size:0.6rem;padding:1px 4px;border-radius:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;font-weight:600;line-height:1.4;}
+
+/* ─── CATEGORY COLORS ────────────────────── */
+.gc-corp{background:#dbeafe;color:#1e40af;}
+.gc-edu{background:#dcfce7;color:#166534;}
+.gc-cond{background:#ede9fe;color:#5b21b6;}
+.gc-tech{background:#ccfbf1;color:#0f766e;}
+.gc-reg{background:#fed7aa;color:#c2410c;}
+.gc-outro{background:#f3f4f6;color:#374151;}
+
+/* ─── EVENTS LIST ────────────────────────── */
+.section-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:0.75rem;}
+.section-hd h3{font-family:'Barlow Condensed',sans-serif;font-size:1.2rem;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:var(--blue);}
+/* Grid uniforme: 1 col mobile, 2+ col tablet/desktop via auto-fill */
+.events-grid{display:grid;grid-template-columns:1fr;gap:0.75rem;}
+@media(min-width:480px){
+  .events-grid{grid-template-columns:repeat(2,1fr);}
+  .ev-card{flex-direction:column;}
+  .ev-card-thumb,.ev-card-thumb-img{width:100%;min-width:unset;height:120px;}
+  .ev-card-title{white-space:normal;}
+}
+.ev-card{background:var(--white);border-radius:12px;box-shadow:var(--shadow);overflow:hidden;cursor:pointer;transition:all 0.2s;border:1px solid var(--border);display:flex;flex-direction:row;align-items:stretch;height:100%;}
+.ev-card:active{transform:scale(0.99);box-shadow:var(--shadow-lg);}
+.ev-card-thumb{width:90px;min-width:90px;background:linear-gradient(135deg,var(--blue) 0%,var(--blue-mid) 100%);display:flex;align-items:center;justify-content:center;font-size:1.8rem;flex-shrink:0;}
+.ev-card-thumb-img{width:90px;min-width:90px;background-size:cover;background-position:center;}
+.ev-card-body{padding:0.85rem;flex:1;min-width:0;display:flex;flex-direction:column;}
+.ev-card-date{font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--orange);margin-bottom:0.2rem;}
+.ev-card-title{font-size:0.9rem;font-weight:700;margin-bottom:0.25rem;color:var(--blue);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ev-card-desc{font-size:0.75rem;color:var(--muted);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:0.4rem;flex:1;}
+.ev-card-footer{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:auto;}
+.ev-card-org{font-size:0.68rem;color:var(--muted);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.cat-badge{font-size:0.62rem;padding:2px 7px;border-radius:10px;font-weight:700;white-space:nowrap;flex-shrink:0;}
+
+/* ─── MODALS ─────────────────────────────── */
+.overlay{position:fixed;inset:0;background:rgba(11,29,60,0.65);z-index:1000;display:flex;align-items:flex-end;justify-content:center;padding:0;opacity:0;visibility:hidden;transition:all 0.28s;backdrop-filter:blur(4px);}
+.overlay.open{opacity:1;visibility:visible;}
+.modal{background:var(--white);border-radius:20px 20px 0 0;width:100%;max-height:92vh;overflow-y:auto;transform:translateY(100%);transition:transform 0.32s cubic-bezier(0.34,1.2,0.64,1);box-shadow:var(--shadow-lg);-webkit-overflow-scrolling:touch;}
+.overlay.open .modal{transform:translateY(0);}
+.modal-handle{width:40px;height:4px;background:var(--border);border-radius:2px;margin:12px auto 0;}
+.modal-sm{max-width:420px;border-radius:20px;}
+.modal-hd{padding:1.25rem 1.25rem 1rem;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;position:sticky;top:0;background:var(--white);border-radius:20px 20px 0 0;z-index:10;}
+.modal-hd-text h2{font-family:'Barlow Condensed',sans-serif;font-size:1.3rem;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:var(--blue);}
+.modal-hd-text p{font-size:0.75rem;color:var(--muted);margin-top:2px;}
+.modal-x{background:var(--bg);border:none;font-size:1rem;cursor:pointer;color:var(--muted);padding:0;width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.modal-body{padding:1.25rem 1.25rem 1.5rem;padding-bottom:calc(1.5rem + var(--safe-bottom));}
+
+/* ─── FORMS ──────────────────────────────── */
+.form-section{margin-bottom:1.25rem;}
+.form-section-title{font-family:'Barlow Condensed',sans-serif;font-size:0.9rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--orange);margin-bottom:0.65rem;padding-bottom:5px;border-bottom:2px solid var(--orange-pale);}
+.form-grid{display:grid;gap:0.85rem;}
+.form-grid.cols-2{grid-template-columns:1fr 1fr;}
+.form-grid.cols-3{grid-template-columns:1fr 1fr 1fr;}
+.fg{display:flex;flex-direction:column;gap:4px;}
+.fg label{font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);}
+.fg label .req{color:var(--orange);}
+.fc{width:100%;padding:11px 12px;border:1.5px solid var(--border);border-radius:9px;font-family:'Plus Jakarta Sans',sans-serif;font-size:0.9rem;color:var(--text);background:var(--bg);transition:all 0.2s;outline:none;appearance:none;-webkit-appearance:none;min-height:44px;}
+.fc:focus{border-color:var(--orange);background:var(--white);box-shadow:0 0 0 3px rgba(240,90,40,0.10);}
+textarea.fc{resize:vertical;min-height:80px;}
+select.fc{cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23607090' d='M6 8L1 3h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px;}
+/* TOGGLE */
+.toggle-group{display:flex;gap:8px;}
+.toggle-opt{flex:1;}
+.toggle-opt input[type=radio]{display:none;}
+.toggle-opt label{display:block;padding:10px;text-align:center;border:1.5px solid var(--border);border-radius:9px;cursor:pointer;font-size:0.8rem;font-weight:600;color:var(--muted);transition:all 0.2s;min-height:44px;display:flex;align-items:center;justify-content:center;}
+.toggle-opt input[type=radio]:checked+label{background:var(--blue);color:#fff;border-color:var(--blue);}
+/* IMAGE UPLOAD */
+.upload-zone{border:2px dashed var(--border);border-radius:10px;padding:1.25rem;text-align:center;cursor:pointer;transition:all 0.2s;position:relative;overflow:hidden;min-height:80px;}
+.upload-zone:active{border-color:var(--orange);background:var(--orange-pale);}
+.upload-zone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;}
+.upload-zone .upload-icon{font-size:1.6rem;margin-bottom:0.35rem;}
+.upload-zone p{font-size:0.75rem;color:var(--muted);line-height:1.4;}
+.upload-zone p strong{color:var(--orange);}
+.upload-preview{width:100%;border-radius:8px;margin-top:0.65rem;display:none;max-height:160px;object-fit:cover;}
+
+/* ─── PANEL ───────────────────────────────── */
+.panel-hd{display:flex;align-items:center;justify-content:space-between;padding:1rem 0;border-bottom:2px solid var(--border);margin-bottom:1.25rem;flex-wrap:wrap;gap:0.75rem;}
+.panel-hd h2{font-family:'Barlow Condensed',sans-serif;font-size:1.6rem;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:var(--blue);}
+.panel-tabs{display:flex;gap:3px;background:var(--white);padding:4px;border-radius:10px;margin-bottom:1.25rem;box-shadow:var(--shadow);overflow-x:auto;scrollbar-width:none;}
+.panel-tabs::-webkit-scrollbar{display:none;}
+.ptab{flex:1;min-width:80px;padding:9px 10px;border-radius:7px;border:none;background:transparent;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;font-size:0.78rem;font-weight:600;color:var(--muted);transition:all 0.2s;white-space:nowrap;min-height:40px;}
+.ptab.active{background:var(--blue);color:#fff;box-shadow:0 2px 8px rgba(11,45,110,0.2);}
+.ptab .badge{background:var(--orange);color:#fff;font-size:0.62rem;font-weight:700;padding:1px 5px;border-radius:8px;margin-left:3px;}
+.pcontent{display:none;}
+.pcontent.active{display:block;}
+.panel-card{background:var(--white);border-radius:12px;padding:1rem;box-shadow:var(--shadow);border:1px solid var(--border);margin-bottom:0.75rem;display:flex;align-items:flex-start;gap:0.85rem;}
+.panel-card-info{flex:1;min-width:0;}
+.panel-card-title{font-weight:700;font-size:0.88rem;margin-bottom:3px;color:var(--blue);}
+.panel-card-meta{font-size:0.72rem;color:var(--muted);line-height:1.6;}
+.panel-card-actions{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0;}
+.act-btn{padding:7px 11px;border-radius:7px;font-size:0.75rem;font-weight:700;cursor:pointer;border:none;transition:all 0.2s;min-height:36px;}
+.act-approve{background:#dcfce7;color:#166534;}
+.act-approve:active{background:#166534;color:#fff;}
+.act-reject{background:#fee2e2;color:#991b1b;}
+.act-reject:active{background:#991b1b;color:#fff;}
+.act-del{background:none;border:none;cursor:pointer;color:#dc2626;font-size:1.1rem;padding:6px;min-width:36px;min-height:36px;display:flex;align-items:center;justify-content:center;}
+.sbadge{display:inline-block;padding:3px 8px;border-radius:8px;font-size:0.67rem;font-weight:700;}
+.sb-pending{background:#fef3c7;color:#92400e;}
+.sb-approved{background:#dcfce7;color:#166534;}
+.sb-rejected{background:#fee2e2;color:#991b1b;}
+
+/* ─── INFO BOX ───────────────────────────── */
+.info-box{background:var(--blue-pale);border:1px solid rgba(11,45,110,0.15);border-left:4px solid var(--blue-mid);border-radius:10px;padding:1rem 1.1rem;margin-bottom:1.25rem;}
+.info-box.warn{background:#fffbeb;border-color:#fde68a;border-left-color:#f59e0b;}
+.info-box.warn .ib-title{color:#92400e;}
+.info-box .ib-title{font-weight:700;font-size:0.82rem;color:var(--blue);margin-bottom:4px;display:flex;align-items:center;gap:6px;}
+.info-box .ib-body{font-size:0.77rem;color:var(--muted);line-height:1.6;}
+.info-box .ib-body strong{color:var(--text);}
+
+/* ─── FOOTER ─────────────────────────────── */
+footer{background:var(--blue);color:rgba(255,255,255,0.8);margin-top:auto;}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.1);padding:1rem 1.25rem;max-width:1300px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:0.5rem;text-align:center;}
+.footer-dev{font-size:0.75rem;color:rgba(255,255,255,0.5);}
+.footer-dev strong{color:var(--orange);}
+.footer-dev a{color:rgba(255,255,255,0.7);text-decoration:none;}
+.footer-contact{font-size:0.75rem;color:rgba(255,255,255,0.5);}
+.footer-contact a{color:rgba(255,255,255,0.7);text-decoration:none;}
+
+/* ─── EVENT DETAIL ───────────────────────── */
+.detail-banner{width:100%;height:160px;background:linear-gradient(135deg,var(--blue),var(--blue-mid));background-size:cover;background-position:center;border-radius:12px;margin-bottom:1rem;display:flex;align-items:center;justify-content:center;font-size:2.5rem;}
+.detail-grid{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;margin-bottom:0.85rem;}
+.detail-datebox{background:var(--blue);color:#fff;border-radius:9px;padding:9px 12px;text-align:center;min-width:58px;}
+.detail-datebox .dd{font-family:'Barlow Condensed',sans-serif;font-size:1.8rem;font-weight:700;line-height:1;}
+.detail-datebox .dm{font-size:0.58rem;text-transform:uppercase;letter-spacing:0.1em;opacity:0.75;}
+.detail-meta{font-size:0.82rem;color:var(--muted);line-height:1.75;}
+.detail-meta strong{display:block;font-size:0.95rem;font-weight:700;color:var(--blue);margin-bottom:1px;}
+.detail-desc{font-size:0.85rem;line-height:1.7;color:var(--text);margin:0.85rem 0;}
+.detail-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:0.85rem;}
+.chip{background:var(--bg);border:1px solid var(--border);border-radius:20px;padding:4px 10px;font-size:0.72rem;font-weight:600;color:var(--muted);}
+.detail-org{background:var(--bg);border-radius:10px;padding:0.85rem;display:flex;align-items:center;gap:10px;}
+.org-av{width:42px;height:42px;background:var(--blue);border-radius:9px;display:flex;align-items:center;justify-content:center;color:var(--orange);font-weight:800;font-size:0.95rem;flex-shrink:0;}
+.org-name{font-weight:700;font-size:0.88rem;color:var(--blue);}
+.org-contact{font-size:0.74rem;color:var(--muted);}
+.detail-link{display:inline-flex;align-items:center;gap:6px;background:var(--orange);color:#fff;border-radius:9px;padding:12px 20px;font-size:0.85rem;font-weight:700;text-decoration:none;margin-top:1rem;transition:all 0.2s;width:100%;justify-content:center;}
+.divider{height:1px;background:var(--border);margin:1rem 0;}
+
+
+/* ─── NOTIFICATION ───────────────────────── */
+.notif{position:fixed;bottom:calc(72px + var(--safe-bottom));left:1rem;right:1rem;padding:1rem 1.25rem;border-radius:12px;font-size:0.85rem;font-weight:600;z-index:3000;transform:translateY(20px);opacity:0;transition:all 0.3s;box-shadow:var(--shadow-lg);text-align:center;}
+.notif.show{transform:translateY(0);opacity:1;}
+.notif.success{background:#166534;color:#fff;}
+.notif.error{background:#991b1b;color:#fff;}
+.notif.info{background:var(--blue);color:#fff;}
+
+/* ─── EMPTY STATE ────────────────────────── */
+.empty{text-align:center;padding:2.5rem 1rem;color:var(--muted);}
+.empty-icon{font-size:2.5rem;margin-bottom:0.75rem;}
+
+/* ─── CHAT INLINE (na tela inicial) ─────────── */
+.chat-inline-section{background:var(--white);border-radius:14px;box-shadow:var(--shadow);border:1px solid var(--border);overflow:hidden;margin-top:1.5rem;margin-bottom:1rem;}
+.chat-inline-hd{background:var(--blue);color:#fff;padding:0.85rem 1rem;display:flex;align-items:center;justify-content:space-between;}
+.chat-inline-title{font-family:'Barlow Condensed',sans-serif;font-size:1.05rem;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;}
+.chat-inline-sub{font-size:0.67rem;color:rgba(255,255,255,0.6);margin-top:2px;}
+.chat-messages{height:clamp(240px,40vh,420px);overflow-y:auto;padding:0.85rem;display:flex;flex-direction:column;gap:0.6rem;background:var(--bg);-webkit-overflow-scrolling:touch;scroll-behavior:smooth;}
+.chat-msg{display:flex;flex-direction:column;max-width:82%;}
+.chat-msg.own{align-self:flex-end;align-items:flex-end;}
+.chat-msg.other{align-self:flex-start;align-items:flex-start;}
+.chat-bubble{padding:0.6rem 0.85rem;border-radius:14px;font-size:0.84rem;line-height:1.5;word-break:break-word;}
+.chat-msg.own .chat-bubble{background:var(--blue);color:#fff;border-bottom-right-radius:4px;}
+.chat-msg.other .chat-bubble{background:var(--white);color:var(--text);border-bottom-left-radius:4px;box-shadow:0 1px 4px rgba(11,45,110,0.10);}
+.chat-sender{font-size:0.62rem;font-weight:700;color:var(--muted);margin-bottom:2px;text-transform:uppercase;letter-spacing:0.04em;}
+.chat-time{font-size:0.59rem;color:var(--muted);margin-top:3px;}
+.chat-empty{text-align:center;padding:2rem 1rem;color:var(--muted);font-size:0.82rem;}
+.chat-auth-inline{padding:1rem;border-top:1px solid var(--border);background:var(--white);}
+.chat-auth-inline .auth-label{font-size:0.78rem;color:var(--muted);text-align:center;margin-bottom:0.85rem;line-height:1.5;}
+.chat-auth-fields{display:grid;gap:0.65rem;margin-bottom:0.85rem;}
+.chat-input-inline{display:flex;gap:8px;align-items:flex-end;padding:0.65rem 0.85rem;border-top:1px solid var(--border);background:var(--white);}
+.chat-input{flex:1;padding:9px 13px;border:1.5px solid var(--border);border-radius:22px;font-family:'Plus Jakarta Sans',sans-serif;font-size:0.88rem;color:var(--text);background:var(--bg);outline:none;resize:none;max-height:90px;overflow-y:auto;min-height:42px;line-height:1.4;}
+.chat-input:focus{border-color:var(--orange);background:var(--white);}
+.chat-send-btn{width:42px;height:42px;border-radius:50%;background:var(--orange);color:#fff;border:none;font-size:1.1rem;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all 0.2s;}
+.chat-send-btn:active{background:var(--orange-lt);transform:scale(0.95);}
+
+/* ─── EMOJI PICKER ───────────────────────── */
+.chat-bottom-wrap{position:relative;}
+.emoji-toggle-btn{width:38px;height:38px;border-radius:50%;background:transparent;border:none;font-size:1.25rem;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:background 0.2s;color:var(--muted);}
+.emoji-toggle-btn:hover,.emoji-toggle-btn.open{background:var(--bg);color:var(--blue);}
+.emoji-picker{position:absolute;bottom:calc(100% + 6px);left:0;right:0;background:var(--white);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow-lg);z-index:600;overflow:hidden;display:none;}
+.emoji-picker.open{display:block;}
+.emoji-tabs{display:flex;background:var(--bg);border-bottom:1px solid var(--border);}
+.emoji-tab{flex:1;padding:9px 4px;border:none;background:transparent;font-size:1.1rem;cursor:pointer;border-bottom:2.5px solid transparent;transition:all 0.18s;line-height:1;}
+.emoji-tab.active{border-bottom-color:var(--orange);background:var(--white);}
+.emoji-grid{display:grid;grid-template-columns:repeat(9,1fr);gap:1px;padding:6px;max-height:190px;overflow-y:auto;-webkit-overflow-scrolling:touch;}
+.emoji-btn{font-size:1.35rem;padding:5px 2px;border:none;background:transparent;cursor:pointer;border-radius:7px;text-align:center;transition:background 0.12s;line-height:1.3;width:100%;}
+.emoji-btn:hover{background:var(--bg);}
+.emoji-btn:active{transform:scale(0.85);}
+@media(max-width:400px){.emoji-grid{grid-template-columns:repeat(7,1fr);}.emoji-btn{font-size:1.2rem;}}
+
+/* ─── LOGIN ──────────────────────────────── */
+.login-wrap{text-align:center;padding:2rem 1.5rem;}
+.login-icon{width:60px;height:60px;background:var(--blue);border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 1.25rem;}
+.login-wrap h2{font-family:'Barlow Condensed',sans-serif;font-size:1.5rem;font-weight:700;text-transform:uppercase;color:var(--blue);margin-bottom:0.3rem;}
+.login-wrap p{font-size:0.82rem;color:var(--muted);margin-bottom:1.25rem;}
+.err-msg{color:#dc2626;font-size:0.75rem;margin-top:5px;display:none;}
+
+/* ─── DESKTOP OVERRIDES ──────────────────── */
+@media(min-width:769px){
+  body{padding-bottom:0;}
+  header .header-inner{height:70px;}
+  .bottom-nav{display:none!important;}
+  .overlay{align-items:center;padding:1rem;}
+  .modal{border-radius:20px;max-width:680px;transform:translateY(24px);}
+  .overlay.open .modal{transform:translateY(0);}
+  .modal-handle{display:none;}
+  .modal-sm{max-width:420px;}
+  .modal-hd{padding:1.75rem 2rem 1.25rem;border-radius:20px 20px 0 0;}
+  .modal-body{padding:1.5rem 2rem 2rem;}
+  .page-title-bar{padding:1rem 2rem;}
+  .page-title-text{font-size:1.55rem;}
+  .events-grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));}
+  .ev-card{flex-direction:column;}
+  .ev-card-thumb,.ev-card-thumb-img{width:100%;min-width:unset;height:140px;}
+  .ev-card-title{white-space:normal;}
+  .form-grid.cols-2{grid-template-columns:1fr 1fr;}
+  .form-grid.cols-3{grid-template-columns:1fr 1fr 1fr;}
+  .footer-bottom{flex-direction:row;justify-content:space-between;text-align:left;}
+  .notif{left:auto;right:1.5rem;bottom:1.5rem;width:auto;max-width:340px;text-align:left;}
+  .cal-nav-btns button:hover{background:var(--blue);color:white;border-color:var(--blue);}
+  /* Chat no desktop: mais alto, campos de auth lado a lado */
+  .chat-messages{height:clamp(300px,42vh,520px);}
+  .chat-auth-fields{grid-template-columns:1fr 1fr 1fr;}
+  .chat-inline-section{max-width:none;}
+  /* Layout duas colunas */
+  .cal-layout{flex-direction:row;gap:1.5rem;align-items:flex-start;}
+  .cal-sidebar{width:260px;flex-shrink:0;position:sticky;top:82px;}
+}
+
+/* ─── TABLET (481–768px) ─────────────────── */
+@media(min-width:481px) and (max-width:768px){
+  .chat-auth-fields{grid-template-columns:1fr 1fr;}
+}
+
+/* ─── MOBILE ONLY ────────────────────────── */
+@media(max-width:768px){
+  .bottom-nav{display:flex;}
+  .header-nav{display:none;}
+  .form-grid.cols-2,.form-grid.cols-3{grid-template-columns:1fr;}
+  /* Garante que o mini-cal não fique largo demais no mobile */
+  .mini-cal-card{max-width:100%;}
+  /* Calendário: dots viram bolinhas coloridas (estilo Google Calendar) */
+  .ev-dots{flex-direction:row;flex-wrap:wrap;gap:3px;align-items:center;padding-top:2px;}
+  .ev-dot{font-size:0!important;padding:0;width:7px;height:7px;min-width:7px;border-radius:50%;flex-shrink:0;}
+  .cal-day{min-height:58px;}
+  .day-num{font-size:0.72rem;}
+}
+/* ─── FAB SOLICITAR ──────────────────────── */
+.fab-solicitar{position:fixed;bottom:calc(76px + var(--safe-bottom));right:1.1rem;z-index:250;background:var(--orange);color:#fff;border:none;border-radius:50px;padding:13px 18px 13px 14px;font-family:'Plus Jakarta Sans',sans-serif;font-size:0.85rem;font-weight:700;cursor:pointer;box-shadow:0 6px 28px rgba(240,90,40,0.5);display:flex;align-items:center;gap:7px;transition:all 0.2s;letter-spacing:0.02em;}
+.fab-solicitar:hover{background:var(--orange-lt);transform:translateY(-2px);box-shadow:0 10px 32px rgba(240,90,40,0.55);}
+.fab-solicitar:active{transform:scale(0.96);}
+.fab-solicitar .fab-icon{font-size:1.1rem;line-height:1;}
+@media(min-width:769px){.fab-solicitar{bottom:1.5rem;right:1.75rem;padding:14px 22px 14px 16px;font-size:0.9rem;}}
+.fab-solicitar.hidden{display:none;}
+
+/* ─── GALERIA ─────────────────────────────── */
+.galeria-section{margin-top:1.5rem;margin-bottom:0.5rem;}
+.galeria-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0.6rem;}
+@media(min-width:480px){.galeria-grid{grid-template-columns:repeat(3,1fr);}}
+@media(min-width:769px){.galeria-grid{grid-template-columns:repeat(4,1fr);gap:0.75rem;}}
+.galeria-item{border-radius:10px;overflow:hidden;aspect-ratio:4/3;background:var(--bg);border:1px solid var(--border);cursor:pointer;position:relative;}
+.galeria-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.3s;}
+.galeria-item:hover img{transform:scale(1.04);}
+.galeria-item-del{position:absolute;top:5px;right:5px;background:rgba(0,0,0,0.55);color:#fff;border:none;border-radius:6px;width:26px;height:26px;font-size:0.75rem;cursor:pointer;display:none;align-items:center;justify-content:center;}
+.galeria-item:hover .galeria-item-del{display:flex;}
+.galeria-empty{text-align:center;padding:1.5rem;color:var(--muted);font-size:0.8rem;background:var(--bg);border-radius:10px;border:1px dashed var(--border);}
+
+/* ─── MODAL GALERIA (fullscreen) ─────────── */
+.galeria-lightbox{position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:2000;display:flex;align-items:center;justify-content:center;padding:1rem;opacity:0;visibility:hidden;transition:all 0.25s;}
+.galeria-lightbox.open{opacity:1;visibility:visible;}
+.galeria-lightbox img{max-width:100%;max-height:90vh;border-radius:10px;object-fit:contain;}
+.galeria-lightbox-close{position:absolute;top:1rem;right:1rem;background:rgba(255,255,255,0.15);border:none;color:#fff;font-size:1.4rem;width:40px;height:40px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:4px;height:4px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:#c5cfd8;border-radius:2px;}
+</style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══════════════════════════════════ -->
+<header>
+  <div class="header-inner">
+    <a href="#" class="logo" onclick="goCalendar();return false;">
+      <div class="logo-badge">🏢</div>
+      <div class="logo-text">
+        <strong>Calendário Condominial</strong>
+      </div>
+    </a>
+    <nav class="header-nav">
+      <button class="btn btn-ghost" onclick="openModal('modal-request')">+ Solicitar Evento</button>
+      <button class="btn btn-ghost" onclick="scrollToChat()">💬 Chat</button>
+      <button class="btn btn-orange" onclick="openLoginModal()">⚙ Painel Master</button>
+    </nav>
+  </div>
+</header>
+
+<!-- ═══ BOTTOM NAV (mobile) ═══════════════════════ -->
+<nav class="bottom-nav">
+  <div class="bottom-nav-inner">
+    <button class="bnav-item active" id="bnav-cal" onclick="goCalendar()">
+      <div class="bnav-icon">📅</div>
+      <span class="bnav-label">Calendário</span>
+    </button>
+    <button class="bnav-item" id="bnav-req" onclick="openModal('modal-request')">
+      <div class="bnav-icon">➕</div>
+      <span class="bnav-label">Solicitar</span>
+    </button>
+    <button class="bnav-item" id="bnav-chat" onclick="scrollToChat()">
+      <div class="bnav-icon">💬</div>
+      <span class="bnav-label">Chat</span>
+    </button>
+    <button class="bnav-item" id="bnav-panel" onclick="openLoginModal()">
+      <div class="bnav-icon">⚙️</div>
+      <span class="bnav-label">Painel</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ═══ VIEW: CALENDÁRIO ══════════════════════════ -->
+<div id="view-calendar" class="view active">
+  <div class="page-title-bar">
+    <div class="page-title-inner">
+      <div>
+        <div class="page-title-text">Calendário de <span>Eventos</span></div>
+        <div class="page-title-sub">Setor condominial · Capacitações · Networking</div>
+      </div>
+      <div class="page-title-stats">
+        <div class="ptstat"><strong id="stat-events">0</strong><span>Próximos</span></div>
+        <div class="ptstat"><strong id="stat-month">0</strong><span>Mês</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="filter-bar">
+    <div class="filter-inner">
+      <button class="filter-btn active" onclick="setFilter('todos',this)">🗂 Todos</button>
+      <button class="filter-btn" onclick="setFilter('corp',this)">🏛 Corporativo</button>
+      <button class="filter-btn" onclick="setFilter('edu',this)">📚 Educação</button>
+      <button class="filter-btn" onclick="setFilter('cond',this)">🏠 Condominial</button>
+      <button class="filter-btn" onclick="setFilter('tech',this)">💡 Tecnologia</button>
+      <button class="filter-btn" onclick="setFilter('reg',this)">⚖️ Regulatório</button>
+      <button class="filter-btn" onclick="setFilter('outro',this)">📌 Outros</button>
+    </div>
+  </div>
+  <div class="container">
+    <div class="cal-layout">
+      <!-- SIDEBAR: Mini Calendário -->
+      <div class="cal-sidebar">
+        <div class="mini-cal-card">
+          <div class="mini-cal-hd">
+            <button class="mini-cal-nbtn" onclick="prevMonth()">&#8592;</button>
+            <div class="mini-cal-month" id="mini-cal-title">—</div>
+            <button class="mini-cal-nbtn" onclick="nextMonth()">&#8594;</button>
+          </div>
+          <div class="mini-cal-body">
+            <div class="mini-cal-wds">
+              <div class="mini-cal-wd">D</div><div class="mini-cal-wd">S</div><div class="mini-cal-wd">T</div>
+              <div class="mini-cal-wd">Q</div><div class="mini-cal-wd">Q</div><div class="mini-cal-wd">S</div><div class="mini-cal-wd">S</div>
+            </div>
+            <div class="mini-cal-days" id="mini-cal-days"></div>
+          </div>
+        </div>
+        <!-- Mantido oculto para compatibilidade interna -->
+        <div id="cal-title" style="display:none"></div>
+      </div>
+      <!-- MAIN: Eventos + Chat -->
+      <div class="cal-main">
+        <div class="section-hd">
+          <h3 id="events-section-title">Eventos do mês</h3>
+          <span id="ev-count-label" style="font-size:0.78rem;color:var(--muted)"></span>
+        </div>
+        <div class="events-grid" id="events-grid"></div>
+
+        <!-- ── GALERIA ───────────────────────────── -->
+        <div id="galeria-section" class="galeria-section" style="display:none">
+          <div class="section-hd">
+            <h3>📸 Galeria</h3>
+          </div>
+          <div class="galeria-grid" id="galeria-grid"></div>
+        </div>
+
+        <!-- ── CHAT INLINE ────────────────────────── -->
+        <div id="chat-section" class="chat-inline-section">
+      <div class="chat-inline-hd">
+        <div>
+          <div class="chat-inline-title">💬 Chat do Setor</div>
+          <div class="chat-inline-sub" id="chat-user-info">Identifique-se para participar</div>
+        </div>
+        <button id="chat-logout-btn" class="btn btn-ghost btn-sm" onclick="chatLogout()" style="display:none;font-size:0.7rem;padding:6px 10px">Sair</button>
+      </div>
+
+      <!-- Mensagens (visíveis para todos) -->
+      <div class="chat-messages" id="chat-messages-list">
+        <div class="chat-empty">💬 Carregando mensagens...</div>
+      </div>
+
+      <!-- Identificação (para quem ainda não se identificou) -->
+      <div id="chat-auth-section" class="chat-auth-inline">
+        <div class="auth-label">Para enviar mensagens, informe seus dados:</div>
+        <div class="chat-auth-fields">
+          <div class="fg"><label>Nome completo <span class="req">*</span></label><input class="fc" id="chat-name-input" placeholder="Ex: João Silva" style="min-height:42px"></div>
+          <div class="fg"><label>E-mail <span class="req">*</span></label><input class="fc" type="email" id="chat-email-input" placeholder="seu@email.com" style="min-height:42px"></div>
+          <div class="fg"><label>Telefone <span class="req">*</span></label><input class="fc" type="tel" id="chat-phone-input" placeholder="(81) 9 9999-9999" style="min-height:42px" onkeypress="if(event.key==='Enter')chatLogin()"></div>
+        </div>
+        <button class="btn btn-orange btn-full" onclick="chatLogin()" style="padding:12px">Entrar no Chat →</button>
+      </div>
+
+      <!-- Caixa de envio (para quem já se identificou) -->
+      <div id="chat-room-section" class="chat-bottom-wrap" style="display:none">
+        <!-- Emoji Picker -->
+        <div id="emoji-picker" class="emoji-picker">
+          <div class="emoji-tabs">
+            <button class="emoji-tab active" onclick="showEmojiCat(0,this)" title="Rostos">😊</button>
+            <button class="emoji-tab" onclick="showEmojiCat(1,this)" title="Gestos">👋</button>
+            <button class="emoji-tab" onclick="showEmojiCat(2,this)" title="Amor">❤️</button>
+            <button class="emoji-tab" onclick="showEmojiCat(3,this)" title="Objetos">🎁</button>
+            <button class="emoji-tab" onclick="showEmojiCat(4,this)" title="Natureza">🐶</button>
+            <button class="emoji-tab" onclick="showEmojiCat(5,this)" title="Comida">🍕</button>
+            <button class="emoji-tab" onclick="showEmojiCat(6,this)" title="Viagens">✈️</button>
+          </div>
+          <div class="emoji-grid" id="emoji-grid"></div>
+        </div>
+        <!-- Input row -->
+        <div class="chat-input-inline">
+          <button class="emoji-toggle-btn" id="emoji-toggle-btn" onclick="toggleEmojiPicker()" title="Emojis">😊</button>
+          <textarea class="chat-input" id="chat-msg-input" placeholder="Digite sua mensagem..." rows="1"
+            onkeypress="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChatMessage();}"></textarea>
+          <button class="chat-send-btn" onclick="sendChatMessage()" title="Enviar">➤</button>
+        </div>
+      </div><!-- /chat-section -->
+      </div><!-- /cal-main -->
+    </div><!-- /cal-layout -->
+  </div><!-- /container -->
+</div><!-- /view-calendar -->
+
+<!-- ═══ VIEW: PAINEL MASTER ═══════════════════════ -->
+<div id="view-panel" class="view">
+  <div class="container">
+    <div class="panel-hd">
+      <h2>⚙ Painel Master</h2>
+      <button class="btn btn-outline-blue btn-sm" onclick="goCalendar()">← Voltar</button>
+    </div>
+
+    <!-- STATUS DADOS / API -->
+    <div class="info-box warn" id="api-status-box">
+      <div class="ib-title" id="api-status-title">💾 Armazenamento local</div>
+      <div class="ib-body" id="api-status-body">
+        Sem Google Sheets conectado. Os dados ficam <strong>salvos apenas neste navegador</strong>. Para conectar a nuvem, vá em <strong>⚙ Config</strong>.<br>
+        <span id="sync-status" style="font-size:0.75rem;margin-top:4px;display:inline-block"></span>
+      </div>
+    </div>
+
+    <div class="panel-tabs">
+      <button class="ptab active" id="ptab-req" onclick="switchTab('req',this)">
+        Solicitações <span class="badge" id="pending-badge">0</span>
+      </button>
+      <button class="ptab" id="ptab-evs" onclick="switchTab('evs',this)">Publicados</button>
+      <button class="ptab" id="ptab-add" onclick="switchTab('add',this)">+ Novo</button>
+      <button class="ptab" id="ptab-gal" onclick="switchTab('gal',this)">📸 Galeria</button>
+      <button class="ptab" id="ptab-cfg" onclick="switchTab('cfg',this)">⚙ Config</button>
+    </div>
+    <div class="pcontent active" id="pc-req"><div id="requests-list"></div></div>
+    <div class="pcontent" id="pc-evs"><div id="panel-evs-list"></div></div>
+    <div class="pcontent" id="pc-add">
+      <div style="background:var(--white);border-radius:14px;padding:1.25rem;box-shadow:var(--shadow);">
+        <div id="admin-form-content"></div>
+        <button class="btn btn-orange btn-full" onclick="addEvent()" style="margin-top:1rem">📅 Publicar Evento</button>
+      </div>
+    </div>
+    <!-- ABA GALERIA -->
+    <div class="pcontent" id="pc-gal">
+      <div style="background:var(--white);border-radius:14px;padding:1.25rem;box-shadow:var(--shadow);margin-bottom:1.25rem">
+        <div class="form-section-title" style="margin-bottom:1rem">📤 Adicionar Imagem à Galeria</div>
+        <div class="fg" style="margin-bottom:0.85rem"><label>Título (opcional)</label><input class="fc" id="gal-title" placeholder="Ex: Evento Summit 2026"></div>
+        <div class="fg" style="margin-bottom:1rem">
+          <label>Imagem <span class="req">*</span></label>
+          <div class="upload-zone" id="gal-upload-zone">
+            <input type="file" id="gal-img-input" accept="image/*" onchange="handleGalImage(event)">
+            <div class="upload-icon">🖼️</div>
+            <p><strong>Toque para selecionar a imagem</strong></p>
+            <p>JPG ou PNG · até 3MB</p>
+            <img id="gal-img-preview" class="upload-preview">
+          </div>
+        </div>
+        <button class="btn btn-orange btn-full" onclick="addGalleryImage()">📸 Adicionar à Galeria</button>
+      </div>
+      <div class="section-hd" style="margin-bottom:0.65rem"><h3 style="font-size:1rem">Imagens publicadas</h3></div>
+      <div id="admin-galeria-grid" class="galeria-grid"></div>
+    </div>
+
+    <!-- ABA CONFIG API -->
+    <div class="pcontent" id="pc-cfg">
+      <div style="background:var(--white);border-radius:14px;padding:1.25rem;box-shadow:var(--shadow);">
+        <div class="form-section-title" style="margin-bottom:1rem">☁️ Google Sheets — Banco de Dados na Nuvem</div>
+        <div class="info-box" style="margin-bottom:1.25rem">
+          <div class="ib-title">O que isso faz?</div>
+          <div class="ib-body">Ao conectar o Google Sheets, os dados (eventos e solicitações) ficam <strong>salvos na nuvem</strong> e funcionam em qualquer aparelho ou navegador. <strong>Imagens (banners) continuam salvas localmente</strong> — apenas os textos vão para a planilha.</div>
+        </div>
+        <div class="fg">
+          <label>URL do Google Apps Script <span class="req">*</span></label>
+          <input class="fc" id="cfg-api-url" placeholder="https://script.google.com/macros/s/AKfycbxsvFstVGTIASmAvPMX95iUM82q1y_61ND77dlYiJ8lPTOQobbtwnbIEmTwK40YpL0ecQ/exec" style="font-size:0.8rem">
+          <span style="font-size:0.7rem;color:var(--muted);margin-top:4px;display:block">Cole aqui a URL gerada ao implantar o Apps Script como Web App</span>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:1rem;flex-wrap:wrap">
+          <button class="btn btn-orange" onclick="saveApiUrl()" style="flex:1;min-width:140px">💾 Salvar e Conectar</button>
+          <button class="btn btn-outline-blue" onclick="syncFromAPI()" style="flex:1;min-width:140px">🔄 Sincronizar Agora</button>
+        </div>
+        <div id="cfg-sync-result" style="margin-top:0.85rem;font-size:0.8rem;color:var(--muted);line-height:1.5"></div>
+        <div class="divider"></div>
+        <div class="form-section-title" style="margin-bottom:0.75rem;color:#dc2626">⚠️ Zona de Perigo</div>
+        <p style="font-size:0.78rem;color:var(--muted);margin-bottom:0.75rem">Remove a conexão com a planilha. Os dados salvos localmente são mantidos.</p>
+        <button class="btn" style="background:#fee2e2;color:#991b1b;width:100%;justify-content:center" onclick="clearApiUrl()">🗑 Desconectar planilha Google Sheets</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══ FOOTER ════════════════════════════════════ -->
+<footer>
+  <div class="footer-bottom">
+    <div class="footer-dev">Desenvolvido por <strong>Alternativa Serviços</strong> · <a href="https://www.alternativaservicos.com.br" target="_blank">www.alternativaservicos.com</a></div>
+    <div class="footer-contact">
+      <a href="tel:+5581994198195">📱 (81) 9 9419-8195</a> · <a href="mailto:comercial@alternativaservicos.com">✉️ comercial@alternativaservicos.com</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══ MODAL: DETALHE DO EVENTO ══════════════════ -->
+<div class="overlay" id="modal-detail" onclick="closeOnOverlay(event,'modal-detail')">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-hd">
+      <div class="modal-hd-text"><h2 id="det-title">—</h2></div>
+      <button class="modal-x" onclick="closeModal('modal-detail')">✕</button>
+    </div>
+    <div class="modal-body" id="det-body"></div>
+  </div>
+</div>
+
+<!-- ═══ MODAL: SOLICITAR EVENTO ═══════════════════ -->
+<div class="overlay" id="modal-request" onclick="closeOnOverlay(event,'modal-request')">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-hd">
+      <div class="modal-hd-text">
+        <h2>Solicitar Evento</h2>
+        <p>O administrador analisará e publicará</p>
+      </div>
+      <button class="modal-x" onclick="closeModal('modal-request')">✕</button>
+    </div>
+    <div class="modal-body" id="request-form-body"></div>
+  </div>
+</div>
+
+<!-- ═══ MODAL: LOGIN ══════════════════════════════ -->
+<div class="overlay" id="modal-login" onclick="closeOnOverlay(event,'modal-login')">
+  <div class="modal modal-sm">
+    <div class="modal-handle"></div>
+    <div class="modal-body">
+      <div class="login-wrap">
+        <div class="login-icon">🔐</div>
+        <h2>Acesso Master</h2>
+        <p>Painel administrativo</p>
+        <div class="fg">
+          <label>Senha de acesso</label>
+          <input type="password" class="fc" id="login-pwd" placeholder="••••••••" onkeypress="if(event.key==='Enter')doLogin()">
+          <div class="err-msg" id="login-err">Senha incorreta.</div>
+        </div>
+        <button class="btn btn-orange btn-full" onclick="doLogin()" style="margin-top:1rem">Entrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MODAL: EDITAR EVENTO ═══════════════════ -->
+<div class="overlay" id="modal-edit" onclick="closeOnOverlay(event,'modal-edit')">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-hd">
+      <div class="modal-hd-text"><h2>✏️ Editar Evento</h2></div>
+      <button class="modal-x" onclick="closeModal('modal-edit')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="edit-form-body"></div>
+      <button class="btn btn-orange btn-full" onclick="saveEditEvent()" style="margin-top:1rem">💾 Salvar</button>
+    </div>
+  </div>
+</div>
+
+<div class="notif" id="notif"></div>
+
+<!-- ═══ FAB: SOLICITAR EVENTO ════════════════════ -->
+<button class="fab-solicitar" id="fab-solicitar" onclick="openModal('modal-request')">
+  <span class="fab-icon">➕</span> Solicitar Evento
+</button>
+
+<!-- ═══ LIGHTBOX GALERIA ════════════════════════ -->
+<div class="galeria-lightbox" id="galeria-lightbox" onclick="closeLightbox()">
+  <button class="galeria-lightbox-close" onclick="closeLightbox()">✕</button>
+  <img id="galeria-lightbox-img" src="" alt="">
+</div>
+
+<script>
+// ══ CONFIG ══════════════════════════════════════
+const MASTER_PWD = 'alternativa2026';
+const MONTHS = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const CATEGORIES = {
+  'Corporativo':             ['Congresso','Convenção','Fórum','Summit','Simpósio','Conferência','Painel Empresarial','Rodada de Negócios','Networking','Encontro Empresarial','Assembleia','Reunião'],
+  'Educação & Capacitação':  ['Workshop','Treinamento','Curso','Imersão','Capacitação Técnica','Certificação','Palestra','Mentoria','Aula Prática'],
+  'Setor Condominial':       ['Encontro de Síndicos','Café com Síndicos','Mesa Redonda','Fórum Condominial','Reunião de Gestores','Encontro Jurídico Condominial','Reunião Operacional','Encontro de Administradoras','Comitê Técnico'],
+  'Tecnologia & Inovação':   ['Expo Tecnologia','Demonstração de Soluções','Lançamento de Produto','Showcase','Feira Tecnológica','Evento de Automação','Evento de IA','Evento Smart Condo'],
+  'Regulatório & Compliance':['Treinamento NR','Evento LGPD','Evento Jurídico','Auditoria e Compliance','Gestão de Riscos'],
+  'Outro':                   ['Outro']
+};
+const GROUP_MAP   = {corp:'Corporativo',edu:'Educação & Capacitação',cond:'Setor Condominial',tech:'Tecnologia & Inovação',reg:'Regulatório & Compliance',outro:'Outro'};
+const GROUP_CLASS = {'Corporativo':'gc-corp','Educação & Capacitação':'gc-edu','Setor Condominial':'gc-cond','Tecnologia & Inovação':'gc-tech','Regulatório & Compliance':'gc-reg','Outro':'gc-outro'};
+function catGroup(s){for(const[g,l]of Object.entries(CATEGORIES))if(l.includes(s))return g;return 'Outro';}
+function catClass(s){return GROUP_CLASS[catGroup(s)]||'gc-outro';}
+
+// ══ STATE ════════════════════════════════════════
+let curMonth=new Date().getMonth(), curYear=new Date().getFullYear();
+let curFilter='todos', curDayFilter=null, loggedIn=false;
+let tmpBanner=null, tmpEditBanner=null, editingId=null;
+let chatPollInterval=null, chatFirstLoad=true;
+
+// ══ STORAGE (localStorage) ════════════════════════
+const load=k=>{try{return JSON.parse(localStorage.getItem(k))||[];}catch{return[];}};
+const save=(k,d)=>localStorage.setItem(k,JSON.stringify(d));
+const getEvents  =()=>load('cal2_events');
+const getRequests=()=>load('cal2_requests');
+const getPartners=()=>load('cal2_partners');
+const getGallery =()=>load('cal2_gallery');
+
+// ══ GOOGLE SHEETS API ═════════════════════════════
+const DEFAULT_API_URL = 'https://script.google.com/macros/s/AKfycbxsvFstVGTIASmAvPMX95iUM82q1y_61ND77dlYiJ8lPTOQobbtwnbIEmTwK40YpL0ecQ/exec';
+let API_URL = localStorage.getItem('cal2_api_url') || DEFAULT_API_URL;
+
+// Envia dados para o Apps Script em segundo plano (não trava o app)
+function apiPost(action, data) {
+  if (!API_URL) return;
+  const clean = Object.assign({}, data);
+  // Remove apenas base64 bruto — URLs do Drive (https://) são mantidas na planilha
+  if (clean.banner && typeof clean.banner === 'string' && clean.banner.startsWith('data:')) delete clean.banner;
+  if (clean.logo   && typeof clean.logo   === 'string' && clean.logo.startsWith('data:'))   delete clean.logo;
+  fetch(API_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain' },
+    body: JSON.stringify({ action, data: clean })
+  }).catch(function(e){ console.warn('API sync error:', action, e); });
+}
+
+// Faz upload de imagem para o Google Drive via Apps Script e retorna URL pública
+async function uploadImageToAPI(base64DataUrl, fileName) {
+  if (!API_URL) return base64DataUrl; // sem API: mantém base64 local
+  try {
+    const mimeMatch = base64DataUrl.match(/^data:([^;]+);base64,/);
+    const mimeType  = mimeMatch ? mimeMatch[1] : 'image/jpeg';
+    const res = await fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify({ action: 'saveImage', data: { base64: base64DataUrl, mimeType, fileName } })
+    });
+    const json = await res.json();
+    if (json.ok && json.url) return json.url; // URL pública do Drive
+    return base64DataUrl;
+  } catch(e) {
+    console.warn('Image upload error:', e);
+    return base64DataUrl; // fallback: mantém base64
+  }
+}
+
+// Carrega todos os dados da planilha e atualiza o localStorage
+async function syncFromAPI() {
+  if (!API_URL) { updateApiStatusBox(); return; }
+  setSyncStatus('syncing');
+  const resultEl = document.getElementById('cfg-sync-result');
+  try {
+    const [evRes, reqRes, galRes] = await Promise.all([
+      fetch(API_URL + '?type=events'),
+      fetch(API_URL + '?type=requests'),
+      fetch(API_URL + '?type=gallery')
+    ]);
+    if (!evRes.ok) throw new Error('Erro HTTP ' + evRes.status);
+    const [apiEvs, apiReqs, apiGal] = await Promise.all([
+      evRes.json(), reqRes.json(), galRes.json()
+    ]);
+    if (apiEvs && apiEvs.error) throw new Error(apiEvs.error);
+
+    // Mescla banners: prefere URL do Drive (da API) se disponível, fallback para base64 local
+    function mergeBanners(apiArr, localArr) {
+      const bmap = {};
+      (localArr || []).forEach(function(e){ if(e.banner) bmap[String(e.id)] = e.banner; });
+      return (Array.isArray(apiArr) ? apiArr : []).map(function(e) {
+        const id = (e.id !== null && !isNaN(Number(e.id))) ? Number(e.id) : e.id;
+        const apiBanner   = e.banner;
+        const localBanner = bmap[String(id)];
+        // Prefere URL do Drive; usa base64 local só como fallback
+        const finalBanner = (apiBanner && !String(apiBanner).startsWith('data:')) ? apiBanner
+                          : (localBanner || null);
+        return Object.assign({}, e, { id: id, banner: finalBanner });
+      });
+    }
+
+    save('cal2_events',   mergeBanners(apiEvs,  load('cal2_events')));
+    save('cal2_requests', mergeBanners(apiReqs, load('cal2_requests')));
+
+    // Galeria
+    if (Array.isArray(apiGal)) save('cal2_gallery', apiGal);
+
+    setSyncStatus('ok');
+    renderCalendar();
+    renderGallery();
+    if (loggedIn) renderPanel();
+    updateApiStatusBox();
+    if (resultEl) resultEl.innerHTML = '✅ <strong>Sincronizado com sucesso!</strong> Dados carregados da planilha Google Sheets.';
+  } catch(err) {
+    setSyncStatus('error');
+    console.error('Sync error:', err);
+    if (resultEl) resultEl.innerHTML = '❌ <strong>Erro:</strong> ' + err.message + '<br><span style="color:var(--muted)">Verifique se a URL está correta e se o Apps Script está implantado com acesso "Qualquer pessoa".</span>';
+    updateApiStatusBox();
+  }
+}
+
+function setSyncStatus(status) {
+  const el = document.getElementById('sync-status');
+  if (!el) return;
+  const msgs = { '':'', syncing:'🔄 Sincronizando com a planilha...', ok:'✅ Dados sincronizados com Google Sheets', error:'⚠️ Falha na conexão — usando dados locais' };
+  el.textContent = msgs[status] !== undefined ? msgs[status] : status;
+  el.style.color = status==='ok' ? '#166534' : status==='error' ? '#dc2626' : 'var(--muted)';
+}
+
+function updateApiStatusBox() {
+  const box   = document.getElementById('api-status-box');
+  const title = document.getElementById('api-status-title');
+  const body  = document.getElementById('api-status-body');
+  if (!box || !title || !body) return;
+  if (API_URL) {
+    box.className = 'info-box';
+    title.textContent = '☁️ Google Sheets conectado';
+    body.innerHTML = 'Os dados estão sendo <strong>sincronizados com sua planilha Google Sheets</strong>. Funciona em qualquer aparelho e navegador.<br><span id="sync-status" style="font-size:0.75rem;margin-top:4px;display:inline-block"></span>';
+  } else {
+    box.className = 'info-box warn';
+    title.textContent = '💾 Armazenamento local';
+    body.innerHTML = 'Sem Google Sheets conectado. Os dados ficam <strong>salvos apenas neste navegador</strong>. Para conectar a nuvem, vá em <strong>⚙ Config</strong>.<br><span id="sync-status" style="font-size:0.75rem;margin-top:4px;display:inline-block"></span>';
+  }
+}
+
+function saveApiUrl() {
+  const input = document.getElementById('cfg-api-url');
+  if (!input) return;
+  const url = input.value.trim();
+  if (url && !url.startsWith('https://script.google.com')) {
+    notify('URL inválida. Deve começar com https://script.google.com', 'error');
+    return;
+  }
+  API_URL = url;
+  localStorage.setItem('cal2_api_url', url);
+  updateApiStatusBox();
+  if (url) {
+    notify('✅ URL salva! Sincronizando...', 'success');
+    syncFromAPI();
+  } else {
+    notify('URL removida. Usando armazenamento local.', 'info');
+  }
+}
+
+function clearApiUrl() {
+  if (!confirm('Desconectar a planilha Google Sheets?\n\nOs dados salvos localmente serão mantidos.')) return;
+  API_URL = '';
+  localStorage.removeItem('cal2_api_url');
+  updateApiStatusBox();
+  const inp = document.getElementById('cfg-api-url');
+  if (inp) inp.value = '';
+  const res = document.getElementById('cfg-sync-result');
+  if (res) res.textContent = '';
+  notify('Planilha desconectada. Usando armazenamento local.', 'info');
+}
+
+// ══ SEED ═════════════════════════════════════════
+// Limpa dados de exemplo na primeira abertura desta versão
+function seedData(){
+  if(!localStorage.getItem('cal2_clean_v2')){
+    localStorage.removeItem('cal2_events');
+    localStorage.removeItem('cal2_requests');
+    localStorage.removeItem('cal2_partners');
+    localStorage.setItem('cal2_clean_v2','1');
+  }
+}
+
+// ══ CALENDAR ═════════════════════════════════════
+function renderCalendar(){
+  document.getElementById('cal-title').textContent=`${MONTHS[curMonth]} ${curYear}`;
+  renderMiniCal();
+  const filtered=filterEvents(getEvents().filter(e=>e.status==='approved'));
+  renderEventsList(filtered);
+  updateStats();
+}
+
+function renderMiniCal(){
+  const titleEl=document.getElementById('mini-cal-title');
+  if(titleEl) titleEl.textContent=MONTHS[curMonth].substring(0,3).toUpperCase()+' '+curYear;
+  const daysEl=document.getElementById('mini-cal-days');
+  if(!daysEl) return;
+  const evs=getEvents().filter(e=>e.status==='approved');
+  const evDays=new Set(evs.filter(e=>{
+    const[y,m]=e.date.split('-');
+    return parseInt(m)===curMonth+1&&parseInt(y)===curYear;
+  }).map(e=>parseInt(e.date.split('-')[2])));
+  const firstDay=new Date(curYear,curMonth,1).getDay();
+  const daysInMonth=new Date(curYear,curMonth+1,0).getDate();
+  const td=new Date();
+  const isThisMonth=td.getMonth()===curMonth&&td.getFullYear()===curYear;
+  let html='';
+  for(let i=0;i<firstDay;i++) html+=`<div class="mcd empty"><div class="mcd-n"></div></div>`;
+  for(let d=1;d<=daysInMonth;d++){
+    const hasEv=evDays.has(d);
+    const isToday=isThisMonth&&d===td.getDate();
+    const isSel=curDayFilter===d;
+    const cls=['mcd',hasEv?'has-ev':'',isToday?'today':'',isSel?'selected':''].filter(Boolean).join(' ');
+    html+=`<div class="${cls}"${hasEv?` onclick="filterByDay(${d})"`:''} title="${hasEv?d+' — clique para filtrar':d}"><div class="mcd-n">${d}</div>${hasEv?'<div class="mcd-d"></div>':''}</div>`;
+  }
+  daysEl.innerHTML=html;
+}
+
+function filterByDay(day){
+  curDayFilter=curDayFilter===day?null:day;
+  renderCalendar();
+  if(window.innerWidth<769){
+    setTimeout(()=>{const el=document.getElementById('events-grid');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});},80);
+  }
+}
+function filterEvents(evs){
+  if(curFilter==='todos')return evs;
+  const grp=GROUP_MAP[curFilter];
+  return evs.filter(e=>(e.category===grp)||catGroup(e.subcategory||'')===grp);
+}
+function renderEventsList(evs){
+  const grid=document.getElementById('events-grid');
+  let monthEvs=evs.filter(e=>{const[y,m]=e.date.split('-');return parseInt(m)===curMonth+1&&parseInt(y)===curYear;}).sort((a,b)=>a.date.localeCompare(b.date));
+  if(curDayFilter) monthEvs=monthEvs.filter(e=>parseInt(e.date.split('-')[2])===curDayFilter);
+  // Título dinâmico
+  const titleEl=document.getElementById('events-section-title');
+  if(titleEl) titleEl.textContent=curDayFilter
+    ?`Dia ${String(curDayFilter).padStart(2,'0')}/${String(curMonth+1).padStart(2,'0')}`
+    :'Eventos do mês';
+  const countEl=document.getElementById('ev-count-label');
+  if(countEl) countEl.innerHTML=monthEvs.length
+    ?`${monthEvs.length} evento${monthEvs.length>1?'s':''}${curDayFilter?' <span onclick="filterByDay('+curDayFilter+')" style="cursor:pointer;color:var(--orange);margin-left:4px;font-size:0.7rem">× limpar</span>':''}`
+    :'';
+  if(!monthEvs.length){grid.innerHTML=`<div class="empty" style="grid-column:1/-1"><div class="empty-icon">📅</div><p>${curDayFilter?'Nenhum evento neste dia':'Nenhum evento este mês'}</p></div>`;return;}
+  grid.innerHTML=monthEvs.map(e=>{
+    const[,m,d]=e.date.split('-');
+    const gc=catClass(e.subcategory||e.category);
+    const thumb=e.banner
+      ?`<div class="ev-card-thumb ev-card-thumb-img" style="background-image:url('${e.banner}')"></div>`
+      :`<div class="ev-card-thumb">🏢</div>`;
+    return`<div class="ev-card" onclick="showDetail(${e.id})">
+      ${thumb}
+      <div class="ev-card-body">
+        <div class="ev-card-date">${d}/${m} ${e.time?'· '+e.time:''} ${e.cidade?'· '+e.cidade:''}</div>
+        <div class="ev-card-title">${e.title}</div>
+        <div class="ev-card-desc">${e.desc||''}</div>
+        <div class="ev-card-footer">
+          <div class="ev-card-org">🏛 ${e.organizador||''}</div>
+          <span class="cat-badge ${gc}">${e.subcategory||e.category}</span>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+function updateStats(){
+  const today=new Date().toISOString().split('T')[0]; // YYYY-MM-DD
+  const evs=getEvents().filter(e=>e.status==='approved');
+  // Todos os eventos que ainda vão acontecer (data >= hoje)
+  const upcomingEvs=evs.filter(e=>e.date&&e.date>=today);
+  // Eventos no mês atualmente exibido
+  const monthEvs=evs.filter(e=>{const[ey,em]=e.date.split('-');return parseInt(em)===curMonth+1&&parseInt(ey)===curYear;});
+  document.getElementById('stat-events').textContent=upcomingEvs.length;
+  document.getElementById('stat-month').textContent=monthEvs.length;
+}
+function prevMonth(){curDayFilter=null;if(curMonth===0){curMonth=11;curYear--;}else curMonth--;renderCalendar();}
+function nextMonth(){curDayFilter=null;if(curMonth===11){curMonth=0;curYear++;}else curMonth++;renderCalendar();}
+function setFilter(f,btn){curDayFilter=null;curFilter=f;document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderCalendar();}
+
+// ══ DETAIL ═══════════════════════════════════════
+function showDetail(id){
+  const e=getEvents().find(ev=>ev.id===id);
+  if(!e)return;
+  const[,m,d]=e.date.split('-');
+  const gc=catClass(e.subcategory||e.category);
+  const banner=e.banner?`<div class="detail-banner" style="background-image:url('${e.banner}');background-size:cover;background-position:center"></div>`:`<div class="detail-banner">🏢</div>`;
+  const chips=[e.modalidade?`🌐 ${e.modalidade}`:'',e.vagas?`👥 ${e.vagas} vagas`:'',e.valor?`💰 ${e.valor}`:'',e.certificado==='Sim'?'📜 Certificado':''].filter(Boolean).map(c=>`<span class="chip">${c}</span>`).join('');
+  const socials=[e.instagram?`<a href="https://instagram.com/${e.instagram.replace('@','')}" target="_blank" class="chip" style="text-decoration:none">📸 ${e.instagram}</a>`:'',e.site?`<a href="${e.site}" target="_blank" class="chip" style="text-decoration:none">🌐 Site</a>`:''].filter(Boolean).join('');
+  document.getElementById('det-title').textContent=e.title;
+  document.getElementById('det-body').innerHTML=`
+    ${banner}
+    <div class="detail-grid">
+      <div class="detail-datebox"><div class="dd">${d}</div><div class="dm">${MONTHS[parseInt(m)-1].substring(0,3)}</div></div>
+      <div class="detail-meta">
+        <strong>${e.time||'Horário a confirmar'}</strong>
+        ${e.local||''} ${e.cidade?'— '+e.cidade+'/'+e.estado:''}
+        <br><span class="cat-badge ${gc}" style="margin-top:5px;display:inline-block">${e.subcategory||e.category}</span>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="detail-desc">${e.desc||'Sem descrição.'}</div>
+    <div class="detail-chips">${chips}</div>
+    ${e.publico?`<p style="font-size:0.78rem;color:var(--muted);margin-bottom:0.4rem">👤 <strong>${e.publico}</strong></p>`:''}
+    ${socials?`<div class="detail-chips">${socials}</div>`:''}
+    ${(e.organizador||e.contato)?`<div class="detail-org"><div class="org-av">${(e.organizador||'?')[0].toUpperCase()}</div><div><div class="org-name">${e.organizador||''}</div><div class="org-contact">${e.contato||''}</div></div></div>`:''}
+    ${e.inscricao?`<a href="${e.inscricao}" target="_blank" class="detail-link">🎟 Inscrever-se</a>`:''}
+  `;
+  openModal('modal-detail');
+}
+
+// ══ FORM BUILDER ═════════════════════════════════
+function buildCatOptions(){return Object.keys(CATEGORIES).map(g=>`<option value="${g}">${g}</option>`).join('');}
+function buildSubcatOptions(group){return(CATEGORIES[group]||[]).map(s=>`<option value="${s}">${s}</option>`).join('');}
+function updateSubcat(prefix){
+  const cat=document.getElementById(`${prefix}-cat`).value;
+  document.getElementById(`${prefix}-sub`).innerHTML=buildSubcatOptions(cat);
+}
+
+// Campos do formulário — apenas nome, data e contato são obrigatórios
+function eventFormHTML(prefix){
+  const firstCat=Object.keys(CATEGORIES)[0];
+  return`
+  <div class="form-section">
+    <div class="form-section-title">📋 Informações Básicas</div>
+    <div class="form-grid">
+      <div class="fg"><label>Nome do evento <span class="req">*</span></label><input class="fc" id="${prefix}-title" placeholder="Ex: Summit de Síndicos PE 2026"></div>
+      <div class="fg"><label>Organizador</label><input class="fc" id="${prefix}-org" placeholder="Nome da empresa ou pessoa"></div>
+    </div>
+    <div class="form-grid" style="margin-top:0.85rem">
+      <div class="fg"><label>Categoria</label><select class="fc" id="${prefix}-cat" onchange="updateSubcat('${prefix}')">${buildCatOptions()}</select></div>
+      <div class="fg"><label>Subcategoria</label><select class="fc" id="${prefix}-sub">${buildSubcatOptions(firstCat)}</select></div>
+    </div>
+  </div>
+  <div class="form-section">
+    <div class="form-section-title">📍 Data e Local</div>
+    <div class="form-grid">
+      <div class="fg"><label>Data <span class="req">*</span></label><input type="date" class="fc" id="${prefix}-date"></div>
+      <div class="fg"><label>Horário</label><input type="time" class="fc" id="${prefix}-time"></div>
+    </div>
+    <div class="form-grid" style="margin-top:0.85rem">
+      <div class="fg"><label>Modalidade</label><select class="fc" id="${prefix}-mod"><option>Presencial</option><option>Online</option><option>Híbrido</option></select></div>
+      <div class="fg"><label>Cidade</label><input class="fc" id="${prefix}-cidade" placeholder="Recife"></div>
+    </div>
+    <div class="fg" style="margin-top:0.85rem"><label>Local / Espaço</label><input class="fc" id="${prefix}-local" placeholder="Auditório, Centro de Convenções..."></div>
+    <div class="fg" style="margin-top:0.85rem"><label>Estado</label><input class="fc" id="${prefix}-estado" placeholder="PE" maxlength="2"></div>
+  </div>
+  <div class="form-section">
+    <div class="form-section-title">📝 Detalhes</div>
+    <div class="fg"><label>Descrição</label><textarea class="fc" id="${prefix}-desc" placeholder="Descreva o evento, programação, palestrantes..."></textarea></div>
+    <div class="fg" style="margin-top:0.85rem"><label>Público-alvo</label><input class="fc" id="${prefix}-publico" placeholder="Síndicos, Administradoras..."></div>
+    <div class="form-grid" style="margin-top:0.85rem">
+      <div class="fg"><label>Vagas</label><input class="fc" type="number" id="${prefix}-vagas" placeholder="150"></div>
+      <div class="fg"><label>Valor</label><input class="fc" id="${prefix}-valor" placeholder="Gratuito / R$ 99,00"></div>
+    </div>
+  </div>
+  <div class="form-section">
+    <div class="form-section-title">🔗 Links</div>
+    <div class="fg"><label>Link de inscrição</label><input class="fc" id="${prefix}-link" placeholder="https://"></div>
+    <div class="form-grid" style="margin-top:0.85rem">
+      <div class="fg"><label>Instagram</label><input class="fc" id="${prefix}-insta" placeholder="@perfil"></div>
+      <div class="fg"><label>Site oficial</label><input class="fc" id="${prefix}-site" placeholder="https://"></div>
+    </div>
+  </div>
+  <div class="form-section">
+    <div class="fg"><label>Contato do organizador <span class="req">*</span></label><input class="fc" id="${prefix}-contato" placeholder="(81) 99999-9999 ou email"></div>
+  </div>
+  <div class="form-section">
+    <div class="form-section-title">🖼️ Banner (opcional)</div>
+    <div class="upload-zone">
+      <input type="file" accept="image/*" onchange="handleBannerUpload(event,'${prefix}')">
+      <div class="upload-icon">🖼️</div>
+      <p><strong>Toque para adicionar o banner</strong></p>
+      <p>JPG ou PNG · até 2MB · 1200×628px</p>
+      <img id="${prefix}-banner-preview" class="upload-preview">
+    </div>
+  </div>
+  <div class="form-section">
+    <div class="form-section-title">⚙️ Opções</div>
+    <div class="fg"><label>Emite certificado?</label>
+      <div class="toggle-group">
+        <div class="toggle-opt"><input type="radio" name="${prefix}-cert" id="${prefix}-cert-s" value="Sim"><label for="${prefix}-cert-s">✓ Sim</label></div>
+        <div class="toggle-opt"><input type="radio" name="${prefix}-cert" id="${prefix}-cert-n" value="Não" checked><label for="${prefix}-cert-n">✕ Não</label></div>
+      </div>
+    </div>
+    <div class="fg" style="margin-top:0.85rem"><label>Evento recorrente?</label>
+      <div class="toggle-group">
+        <div class="toggle-opt"><input type="radio" name="${prefix}-rec" id="${prefix}-rec-s" value="Sim"><label for="${prefix}-rec-s">✓ Sim</label></div>
+        <div class="toggle-opt"><input type="radio" name="${prefix}-rec" id="${prefix}-rec-n" value="Não" checked><label for="${prefix}-rec-n">✕ Não</label></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function injectForms(){
+  document.getElementById('request-form-body').innerHTML=
+    eventFormHTML('req')+
+    `<button class="btn btn-orange btn-full" onclick="submitRequest()" style="margin-top:0.5rem">📨 Enviar Solicitação</button>`;
+  document.getElementById('admin-form-content').innerHTML=eventFormHTML('add');
+}
+
+// ══ IMAGE UPLOAD ══════════════════════════════════
+function handleBannerUpload(event, prefix) {
+  const file = event.target.files[0];
+  if (!file) return;
+  if (file.size > 2*1024*1024) { notify('Banner muito grande. Use até 2MB.', 'error'); return; }
+  const reader = new FileReader();
+  reader.onload = async function(e) {
+    const b64  = e.target.result;
+    const prev = document.getElementById(`${prefix}-banner-preview`);
+    prev.src = b64; prev.style.display = 'block'; // preview imediato
+    if (API_URL) {
+      notify('📤 Enviando imagem para a nuvem...', 'info');
+      const url = await uploadImageToAPI(b64, file.name);
+      if (prefix === 'add')        tmpBanner       = url;
+      else if (prefix === 'edit')  tmpEditBanner   = url;
+      else                         window['tmpBanner_' + prefix] = url;
+      if (url !== b64) { prev.src = url; notify('✅ Imagem salva na nuvem!', 'success'); }
+    } else {
+      if (prefix === 'add')        tmpBanner       = b64;
+      else if (prefix === 'edit')  tmpEditBanner   = b64;
+      else                         window['tmpBanner_' + prefix] = b64;
+    }
+  };
+  reader.readAsDataURL(file);
+}
+
+// ══ COLLECT FORM ══════════════════════════════════
+function collectForm(prefix){
+  const g=id=>document.getElementById(`${prefix}-${id}`)?.value?.trim()||'';
+  const r=(name,def='Não')=>document.querySelector(`input[name="${prefix}-${name}"]:checked`)?.value||def;
+  const banner=prefix==='add'?tmpBanner:(prefix==='edit'?tmpEditBanner:(window['tmpBanner_'+prefix]||null));
+  return{title:g('title'),organizador:g('org'),category:g('cat'),subcategory:g('sub'),date:g('date'),time:g('time'),modalidade:g('mod'),local:g('local'),cidade:g('cidade'),estado:g('estado'),desc:g('desc'),publico:g('publico'),vagas:g('vagas'),valor:g('valor'),inscricao:g('link'),instagram:g('insta'),site:g('site'),contato:g('contato'),banner,certificado:r('cert'),recorrente:r('rec')};
+}
+
+// ══ REQUEST ═══════════════════════════════════════
+function submitRequest(){
+  const d=collectForm('req');
+  if(!d.title||!d.date||!d.contato){notify('Preencha: nome do evento, data e contato.','error');return;}
+  const newReq={...d,id:Date.now(),status:'pending',createdAt:new Date().toISOString()};
+  const reqs=getRequests();reqs.push(newReq);save('cal2_requests',reqs);
+  apiPost('addRequest',newReq); // ← sync Google Sheets
+  closeModal('modal-request');
+  notify('✓ Solicitação enviada! Aguarde aprovação.','success');
+  window['tmpBanner_req']=null;
+}
+
+// ══ LOGIN / PANEL ═════════════════════════════════
+function openLoginModal(){if(loggedIn){showPanel();return;}openModal('modal-login');}
+function doLogin(){
+  if(document.getElementById('login-pwd').value===MASTER_PWD){
+    loggedIn=true;closeModal('modal-login');
+    document.getElementById('login-pwd').value='';
+    document.getElementById('login-err').style.display='none';
+    showPanel();
+  }else{document.getElementById('login-err').style.display='block';}
+}
+function showPanel(){
+  if(chatPollInterval){clearInterval(chatPollInterval);chatPollInterval=null;}
+  document.getElementById('view-calendar').classList.remove('active');
+  document.getElementById('view-panel').classList.add('active');
+  const fab=document.getElementById('fab-solicitar');if(fab)fab.classList.add('hidden');
+  document.querySelectorAll('.bnav-item').forEach(b=>b.classList.remove('active'));
+  document.getElementById('bnav-panel').classList.add('active');
+  updateApiStatusBox();
+  // Preenche o campo de URL se já estiver salva
+  const inp=document.getElementById('cfg-api-url');
+  if(inp&&API_URL)inp.value=API_URL;
+  renderPanel();
+}
+function goCalendar(){
+  document.getElementById('view-panel').classList.remove('active');
+  document.getElementById('view-calendar').classList.add('active');
+  const fab=document.getElementById('fab-solicitar');if(fab)fab.classList.remove('hidden');
+  document.querySelectorAll('.bnav-item').forEach(b=>b.classList.remove('active'));
+  document.getElementById('bnav-cal').classList.add('active');
+  renderCalendar();
+  // Retoma polling se foi parado ao entrar no Painel
+  if(API_URL && !chatPollInterval){
+    loadChatMessages(); // carrega imediatamente ao voltar
+    chatPollInterval=setInterval(loadChatMessages,8000);
+  }
+}
+function scrollToChat(){
+  // Garante que está na tela do calendário
+  if(!document.getElementById('view-calendar').classList.contains('active')) goCalendar();
+  setTimeout(()=>{
+    const el=document.getElementById('chat-section');
+    if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+  },150);
+}
+
+// ══ PANEL ════════════════════════════════════════
+function renderPanel(){renderRequests();renderPanelEvs();renderAdminGallery();updateBadge();}
+function updateBadge(){document.getElementById('pending-badge').textContent=getRequests().filter(r=>r.status==='pending').length;}
+
+function renderRequests(){
+  const list=document.getElementById('requests-list');
+  const reqs=getRequests().slice().reverse();
+  if(!reqs.length){list.innerHTML='<div class="empty"><div class="empty-icon">📬</div><p>Nenhuma solicitação</p></div>';return;}
+  list.innerHTML=reqs.map(r=>{
+    const[y,m,d]=(r.date||'').split('-');
+    return`<div class="panel-card">
+      ${r.banner?`<img src="${r.banner}" style="width:56px;height:56px;border-radius:8px;object-fit:cover;flex-shrink:0">`:'<div style="width:56px;height:56px;background:var(--blue-pale);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.4rem">📅</div>'}
+      <div class="panel-card-info">
+        <div class="panel-card-title">${r.title}</div>
+        <div class="panel-card-meta">${r.organizador||''} · ${r.subcategory||r.category}<br>📅 ${d||'?'}/${m||'?'}/${y||'?'} ${r.time?'· '+r.time:''} · 📍 ${r.cidade||''}<br>📞 ${r.contato||''}</div>
+      </div>
+      <div class="panel-card-actions">
+        <span class="sbadge sb-${r.status}">${r.status==='pending'?'Pendente':r.status==='approved'?'Aprovado':'Recusado'}</span>
+        ${r.status==='pending'?`<button class="act-btn act-approve" onclick="approveReq(${r.id})">✓ Aprovar</button><button class="act-btn act-reject" onclick="rejectReq(${r.id})">✕ Recusar</button>`:''}
+      </div>
+    </div>`;
+  }).join('');
+}
+function approveReq(id){
+  const reqs=getRequests(),req=reqs.find(r=>r.id===id);
+  if(!req)return;req.status='approved';save('cal2_requests',reqs);
+  const newId=Date.now();
+  const newEv={...req,id:newId,status:'approved'};
+  const evs=getEvents();evs.push(newEv);save('cal2_events',evs);
+  apiPost('approveRequest',{id,newId,eventData:newEv}); // ← sync Google Sheets
+  // Navega o calendário para o mês do evento aprovado
+  if(newEv.date){const[ey,em]=newEv.date.split('-');curYear=parseInt(ey);curMonth=parseInt(em)-1;}
+  renderPanel();renderCalendar();notify('✓ Evento aprovado e publicado!','success');
+}
+function rejectReq(id){
+  const reqs=getRequests(),req=reqs.find(r=>r.id===id);
+  if(req){req.status='rejected';save('cal2_requests',reqs);}
+  apiPost('rejectRequest',{id}); // ← sync Google Sheets
+  renderPanel();notify('Solicitação recusada.','error');
+}
+function renderPanelEvs(){
+  const list=document.getElementById('panel-evs-list');
+  const evs=getEvents().filter(e=>e.status==='approved').slice().reverse();
+  if(!evs.length){list.innerHTML='<div class="empty"><div class="empty-icon">📅</div><p>Nenhum evento publicado</p></div>';return;}
+  list.innerHTML=evs.map(e=>{
+    const[y,m,d]=(e.date||'').split('-');
+    const gc=catClass(e.subcategory||e.category);
+    return`<div class="panel-card">
+      ${e.banner?`<img src="${e.banner}" style="width:56px;height:56px;border-radius:8px;object-fit:cover;flex-shrink:0">`:'<div style="width:56px;height:56px;background:var(--blue-pale);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.4rem">📅</div>'}
+      <div class="panel-card-info">
+        <div class="panel-card-title">${e.title}</div>
+        <div class="panel-card-meta">${e.organizador||''} · ${d||'?'}/${m||'?'}/${y||'?'} ${e.time?'· '+e.time:''} · ${e.cidade||''}</div>
+      </div>
+      <div class="panel-card-actions">
+        <span class="cat-badge ${gc}">${e.subcategory||e.category}</span>
+        <button class="act-btn" style="background:var(--blue-pale);color:var(--blue);font-weight:700" onclick="openEditModal(${e.id})">✏️ Editar</button>
+        <button class="act-del" onclick="delEvent(${e.id})">🗑</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+function delEvent(id){
+  if(!confirm('Remover este evento?'))return;
+  save('cal2_events',getEvents().filter(e=>e.id!==id));
+  apiPost('deleteEvent',{id}); // ← sync Google Sheets
+  renderPanel();renderCalendar();notify('Evento removido.','error');
+}
+function addEvent(){
+  const d=collectForm('add');
+  if(!d.title||!d.date){notify('Preencha nome e data do evento.','error');return;}
+  const newEv={...d,id:Date.now(),status:'approved'};
+  const evs=getEvents();evs.push(newEv);save('cal2_events',evs);
+  apiPost('addEvent',newEv); // ← sync Google Sheets
+  tmpBanner=null;
+  document.getElementById('admin-form-content').innerHTML=eventFormHTML('add');
+  renderPanel();renderCalendar();notify('✓ Evento publicado!','success');
+  switchTab('evs',document.getElementById('ptab-evs'));
+}
+
+
+// ══ TABS ═════════════════════════════════════════
+function switchTab(name,btn){
+  document.querySelectorAll('.ptab').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.pcontent').forEach(c=>c.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('pc-'+name).classList.add('active');
+}
+
+// ══ MODALS ═══════════════════════════════════════
+function openModal(id){document.getElementById(id).classList.add('open');document.body.style.overflow='hidden';}
+function closeModal(id){document.getElementById(id).classList.remove('open');document.body.style.overflow='';}
+function closeOnOverlay(e,id){if(e.target===document.getElementById(id))closeModal(id);}
+
+// Swipe down to close modals on mobile
+document.addEventListener('DOMContentLoaded',()=>{
+  document.querySelectorAll('.modal').forEach(modal=>{
+    let startY=0;
+    modal.addEventListener('touchstart',e=>{startY=e.touches[0].clientY;},{passive:true});
+    modal.addEventListener('touchmove',e=>{
+      const diff=e.touches[0].clientY-startY;
+      if(diff>60&&modal.scrollTop===0){
+        const overlay=modal.closest('.overlay');
+        if(overlay)closeModal(overlay.id);
+      }
+    },{passive:true});
+  });
+});
+
+// ══ NOTIFICATION ════════════════════════════════
+function notify(msg,type='info'){
+  const el=document.getElementById('notif');
+  el.textContent=msg;el.className=`notif show ${type}`;
+  setTimeout(()=>{el.className='notif';},3200);
+}
+
+// ══ EDIT ═════════════════════════════════════════
+function openEditModal(id){
+  const ev=getEvents().find(e=>e.id===id);
+  if(!ev)return;
+  editingId=id;tmpEditBanner=ev.banner||null;
+  document.getElementById('edit-form-body').innerHTML=eventFormHTML('edit');
+  const set=(fid,val)=>{const el=document.getElementById(`edit-${fid}`);if(el&&val!=null)el.value=val;};
+  set('title',ev.title);set('org',ev.organizador||ev.company||'');set('date',ev.date);set('time',ev.time);
+  set('local',ev.local);set('cidade',ev.cidade);set('estado',ev.estado);set('desc',ev.desc);
+  set('publico',ev.publico);set('vagas',ev.vagas);set('valor',ev.valor);set('link',ev.inscricao);
+  set('insta',ev.instagram);set('site',ev.site);set('contato',ev.contato);
+  set('cat',ev.category);
+  const subEl=document.getElementById('edit-sub');
+  if(subEl){subEl.innerHTML=buildSubcatOptions(ev.category);if(ev.subcategory)subEl.value=ev.subcategory;}
+  set('mod',ev.modalidade||'Presencial');
+  const certEl=document.querySelector(`input[name="edit-cert"][value="${ev.certificado||'Não'}"]`);if(certEl)certEl.checked=true;
+  const recEl=document.querySelector(`input[name="edit-rec"][value="${ev.recorrente||'Não'}"]`);if(recEl)recEl.checked=true;
+  if(ev.banner){const prev=document.getElementById('edit-banner-preview');if(prev){prev.src=ev.banner;prev.style.display='block';}}
+  openModal('modal-edit');
+}
+function saveEditEvent(){
+  const d=collectForm('edit');
+  if(!d.title||!d.date){notify('Preencha nome e data.','error');return;}
+  const evs=getEvents();const idx=evs.findIndex(e=>e.id===editingId);
+  if(idx===-1){notify('Evento não encontrado.','error');return;}
+  const orig=evs[idx];
+  evs[idx]={...orig,...d,id:orig.id,status:orig.status,banner:tmpEditBanner||orig.banner};
+  save('cal2_events',evs);
+  apiPost('updateEvent',evs[idx]); // ← sync Google Sheets
+  tmpEditBanner=null;editingId=null;
+  closeModal('modal-edit');renderPanel();renderCalendar();notify('✓ Evento atualizado!','success');
+}
+
+// ══ CHAT ═════════════════════════════════════════
+function getChatUser(){try{return JSON.parse(localStorage.getItem('cal2_chat_user'));}catch{return null;}}
+
+function initChat(){
+  // Apenas configura a UI — o polling é iniciado pelo INIT global
+  const user=getChatUser();
+  if(user) showChatRoom(user); else showChatAuth();
+  if(API_URL) loadChatMessages();
+}
+
+function showChatAuth(){
+  document.getElementById('chat-auth-section').style.display='block';
+  document.getElementById('chat-room-section').style.display='none';
+  document.getElementById('chat-logout-btn').style.display='none';
+  document.getElementById('chat-user-info').textContent='Identifique-se para participar';
+}
+
+function showChatRoom(user){
+  document.getElementById('chat-auth-section').style.display='none';
+  document.getElementById('chat-room-section').style.display='flex';
+  document.getElementById('chat-logout-btn').style.display='block';
+  document.getElementById('chat-user-info').textContent=user.name+' · '+user.phone;
+}
+
+function chatLogin(){
+  const name=document.getElementById('chat-name-input').value.trim();
+  const email=document.getElementById('chat-email-input').value.trim();
+  const phone=document.getElementById('chat-phone-input').value.trim();
+  if(!name){notify('Informe seu nome completo.','error');return;}
+  if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){notify('Informe um e-mail válido.','error');return;}
+  if(!phone||phone.length<8){notify('Informe seu telefone.','error');return;}
+  const user={name,email,phone};
+  localStorage.setItem('cal2_chat_user',JSON.stringify(user));
+  showChatRoom(user);
+  notify('✓ Bem-vindo ao chat, '+name+'!','success');
+}
+
+function chatLogout(){
+  localStorage.removeItem('cal2_chat_user');
+  chatFirstLoad=true; // recarrega histórico na próxima visualização
+  showChatAuth();
+  notify('Você saiu do chat.','info');
+}
+
+async function loadChatMessages(){
+  const container=document.getElementById('chat-messages-list');
+  if(!container)return;
+  if(!API_URL){
+    container.innerHTML='<div class="chat-empty">⚙️ Conecte o Google Sheets no Painel para ativar o chat.</div>';
+    chatFirstLoad=false;
+    return;
+  }
+  try{
+    const res=await fetch(API_URL+'?type=chat&t='+Date.now()); // evita cache
+    const data=await res.json();
+    if(Array.isArray(data)) renderChatMessages(data);
+  }catch(e){
+    console.warn('Chat load error:',e);
+    if(chatFirstLoad){
+      container.innerHTML='<div class="chat-empty">⚠️ Erro ao carregar mensagens. Verifique a conexão.</div>';
+      chatFirstLoad=false;
+    }
+  }
+}
+
+function renderChatMessages(messages){
+  const container=document.getElementById('chat-messages-list');
+  if(!container)return;
+  const user=getChatUser();
+  // No primeiro carregamento ou se o usuário está no final, rola para o fim (mensagem mais recente)
+  const atBottom=container.scrollHeight-container.scrollTop<=container.clientHeight+80;
+  const shouldScroll=chatFirstLoad||atBottom;
+  chatFirstLoad=false;
+
+  if(!messages.length){
+    container.innerHTML='<div class="chat-empty">💬 Nenhuma mensagem ainda. Seja o primeiro a escrever!</div>';
+    return;
+  }
+  container.innerHTML=messages.map(m=>{
+    const isOwn=user&&m.email===user.email;
+    const dt=m.createdAt?new Date(m.createdAt):null;
+    // Formata data + hora: se for hoje mostra só hora, senão mostra data abreviada
+    let timeStr='';
+    if(dt){
+      const hoje=new Date();
+      const mesmodia=dt.toDateString()===hoje.toDateString();
+      timeStr=mesmodia
+        ? dt.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})
+        : dt.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})+' '+dt.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+    }
+    return`<div class="chat-msg ${isOwn?'own':'other'}">
+      ${!isOwn?`<div class="chat-sender">${escHtml(m.name||'?')}</div>`:''}
+      <div class="chat-bubble">${escHtml(m.message||'')}</div>
+      <div class="chat-time">${timeStr}</div>
+    </div>`;
+  }).join('');
+
+  // Mantém posição de leitura se o usuário estiver lendo histórico
+  if(shouldScroll) container.scrollTop=container.scrollHeight;
+}
+
+async function sendChatMessage(){
+  const user=getChatUser();
+  if(!user){notify('Identifique-se no chat primeiro.','error');return;}
+  const input=document.getElementById('chat-msg-input');
+  const msg=input.value.trim();
+  if(!msg)return;
+  if(!API_URL){notify('Configure o Google Sheets para usar o chat.','error');return;}
+
+  input.value='';
+  input.disabled=true; // bloqueia até confirmar envio
+
+  const chatMsg={
+    id:String(Date.now()),
+    eventId:'',
+    name:user.name,
+    email:user.email,
+    phone:user.phone||'',
+    message:msg,
+    createdAt:new Date().toISOString()
+  };
+
+  // UI otimista — mostra imediatamente com indicador "enviando"
+  const container=document.getElementById('chat-messages-list');
+  const emptyEl=container.querySelector('.chat-empty');
+  if(emptyEl)emptyEl.remove();
+  const tempDiv=document.createElement('div');
+  tempDiv.className='chat-msg own';
+  tempDiv.setAttribute('data-temp','1');
+  const time=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+  tempDiv.innerHTML=`<div class="chat-bubble" style="opacity:0.65">${escHtml(msg)}</div><div class="chat-time" style="font-style:italic">enviando...</div>`;
+  container.appendChild(tempDiv);
+  container.scrollTop=container.scrollHeight;
+
+  try {
+    const res=await fetch(API_URL,{
+      method:'POST',
+      headers:{'Content-Type':'text/plain'},
+      body:JSON.stringify({action:'addMessage',data:chatMsg})
+    });
+    const json=await res.json();
+    if(json.ok){
+      // Remove o bubble temporário e recarrega do servidor (verdade absoluta)
+      tempDiv.remove();
+      chatFirstLoad=false; // mantém posição de scroll
+      await loadChatMessages();
+    } else {
+      tempDiv.remove();
+      input.value=msg; // devolve o texto para o usuário tentar novamente
+      notify('⚠️ Erro ao salvar mensagem: '+(json.error||'tente novamente'),'error');
+    }
+  } catch(err) {
+    tempDiv.remove();
+    input.value=msg;
+    notify('⚠️ Erro de conexão. Verifique a internet.','error');
+    console.warn('Chat send error:',err);
+  } finally {
+    input.disabled=false;
+    input.focus();
+  }
+}
+
+function escHtml(str){return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+// ══ EMOJI PICKER ═════════════════════════════════
+const EMOJI_DATA = [
+  // 0 · Rostos & Pessoas
+  ['😀','😃','😄','😁','😆','😅','🤣','😂','🙂','🙃','😉','😊','🥰','😍','🤩','😘','😗','😚','😙','🥲','😋','😛','😜','🤪','😝','🤑','🤗','🤭','🤫','🤔','🤐','🤨','😐','😑','😶','😏','😒','🙄','😬','🤥','😌','😔','😪','🤤','😴','😷','🤒','🤕','🤢','🤮','🤧','🥵','🥶','🥴','😵','🤯','🤠','🥳','🥸','😎','🤓','🧐','😕','😟','🙁','☹️','😮','😯','😲','😳','🥺','😦','😧','😨','😰','😥','😢','😭','😱','😖','😣','😞','😓','😩','😫','🥱','😤','😡','😠','🤬','😈','👿','💀','☠️','💩','🤡','👹','👺','👻','👽','👾','🤖'],
+  // 1 · Mãos & Gestos
+  ['👋','🤚','🖐️','✋','🖖','👌','🤌','🤏','✌️','🤞','🤟','🤘','🤙','👈','👉','👆','🖕','👇','☝️','👍','👎','✊','👊','🤛','🤜','👏','🙌','👐','🤲','🙏','✍️','💅','🤳','💪','🦾','🦵','🦶','👂','🦻','👃','👀','👁️','👅','🦷','🫀','🫁','🧠','🦷'],
+  // 2 · Amor & Símbolos
+  ['❤️','🧡','💛','💚','💙','💜','🖤','🤍','🤎','💔','❣️','💕','💞','💓','💗','💖','💘','💝','❤️‍🔥','❤️‍🩹','💯','✅','❎','⭕','❌','❓','❗','💢','💥','💫','⭐','🌟','✨','🔥','🎉','🎊','🎈','🥳','🏆','🥇','🎯','🔔','🔕','📢','📣','💬','💭','🗯️','🗣️','👁️‍🗨️','🤝','🫶'],
+  // 3 · Objetos & Tecnologia
+  ['📱','💻','⌨️','🖥️','🖨️','🖱️','💾','💿','📀','📷','📸','📹','🎥','📞','☎️','📟','📠','📺','📻','🎙️','🎚️','🎛️','🔊','🔋','🔌','💡','🔦','🕯️','📝','✏️','🖊️','🖋️','📌','📍','📎','🔗','📋','📁','📂','📅','📆','🗓️','📊','📈','📉','📧','📨','📩','📤','📥','📦','📫','📪','📬','📭','📮','🗳️','✉️','💌','🔑','🗝️','🔐','🔒','🔓','⚙️','🔧','🔨','🛠️','⛏️','🔩','🪛','🪚','🗡️','⚔️','🛡️','🏹','💎','💰','💵','💴','💶','💷','💳','🧾','🛒'],
+  // 4 · Animais & Natureza
+  ['🐶','🐱','🐭','🐹','🐰','🦊','🐻','🐼','🐨','🐯','🦁','🐮','🐷','🐸','🐵','🙈','🙉','🙊','🐔','🐧','🐦','🐤','🦆','🦅','🦉','🦇','🐺','🐗','🐴','🦄','🐝','🐛','🦋','🐌','🐞','🐜','🪲','🦟','🦗','🕷️','🦂','🐢','🐍','🦎','🦖','🦕','🐙','🦑','🦐','🦀','🐡','🐠','🐟','🐬','🐳','🐋','🦈','🌺','🌸','🌹','🌻','🌼','🌷','💐','🍀','☘️','🌿','🍃','🌱','🌲','🌳','🌴','🎋','🎍','🌾','🍁','🍂','🍄','🌵','🪨','🪵','🌊','🌈','☀️','🌤️','⛅','☁️','🌧️','⛈️','❄️','☃️','⛄','🌬️','💨','🌪️','🌫️','🌙','🌛','🌜','🌝','🌞','⭐','🌟','💫','✨','🌠'],
+  // 5 · Comida & Bebida
+  ['🍎','🍊','🍋','🍇','🍓','🫐','🍈','🍉','🍑','🍒','🥭','🍍','🥥','🥝','🍅','🍆','🥑','🥦','🥬','🥒','🌶️','🫑','🧄','🧅','🥕','🌽','🧆','🥙','🫔','🌮','🌯','🫕','🥗','🥘','🍝','🍜','🍲','🍛','🍣','🍱','🥟','🦪','🍤','🍙','🍚','🍘','🍥','🥮','🍡','🧁','🍰','🎂','🍮','🍭','🍬','🍫','🍿','🍩','🍪','🌰','🥜','🍯','🧃','🥤','🧋','☕','🫖','🍵','🍺','🍻','🥂','🍷','🥃','🍸','🍹','🧉','🍾'],
+  // 6 · Viagens & Lugares
+  ['🚗','🚕','🚙','🚌','🚎','🚓','🚑','🚒','🚐','🛻','🚚','🚛','🚜','🏎️','🏍️','🛵','🚲','🛺','🚁','🛸','✈️','🚀','🛩️','🪂','⛵','🚤','🛥️','🛳️','⛴️','🚢','🚂','🚃','🚄','🚅','🚆','🚇','🚈','🚉','🚊','🚞','🚝','🚋','🚍','🚘','🏠','🏡','🏢','🏣','🏤','🏥','🏦','🏧','🏨','🏩','🏪','🏫','🏬','🏭','🏯','🏰','💒','🗼','🗽','⛪','🕌','🕍','🛕','🕋','⛩️','🌃','🌆','🌇','🌉','🌁','🌍','🌎','🌏','🗺️','🧭','⛰️','🌋','🗻','🏕️','🏖️','🏜️','🏝️','🏞️'],
+];
+let emojiCatIdx=0, emojiPickerOpen=false;
+
+function toggleEmojiPicker(){
+  const picker=document.getElementById('emoji-picker');
+  const btn=document.getElementById('emoji-toggle-btn');
+  emojiPickerOpen=!emojiPickerOpen;
+  picker.classList.toggle('open',emojiPickerOpen);
+  btn.classList.toggle('open',emojiPickerOpen);
+  if(emojiPickerOpen){
+    showEmojiCat(emojiCatIdx);
+    setTimeout(()=>document.addEventListener('click',closeEmojiOutside,{once:true,capture:true}),20);
+  }
+}
+function closeEmojiOutside(e){
+  const picker=document.getElementById('emoji-picker');
+  const btn=document.getElementById('emoji-toggle-btn');
+  if(!picker||picker.contains(e.target)||e.target===btn){
+    // Recoloca o listener se clicou dentro
+    if(emojiPickerOpen) setTimeout(()=>document.addEventListener('click',closeEmojiOutside,{once:true,capture:true}),20);
+    return;
+  }
+  emojiPickerOpen=false;
+  picker.classList.remove('open');
+  btn.classList.remove('open');
+}
+function showEmojiCat(idx,tabEl){
+  emojiCatIdx=idx;
+  document.querySelectorAll('.emoji-tab').forEach((t,i)=>t.classList.toggle('active',i===idx));
+  const grid=document.getElementById('emoji-grid');
+  if(!grid)return;
+  grid.innerHTML=EMOJI_DATA[idx].map(e=>`<button class="emoji-btn" onclick="insertEmoji('${e}')">${e}</button>`).join('');
+}
+function insertEmoji(emoji){
+  const input=document.getElementById('chat-msg-input');
+  if(!input)return;
+  const s=input.selectionStart??input.value.length;
+  const e2=input.selectionEnd??input.value.length;
+  input.value=input.value.slice(0,s)+emoji+input.value.slice(e2);
+  const pos=s+[...emoji].length; // conta corretamente caracteres multibyte
+  input.setSelectionRange(pos,pos);
+  input.focus();
+  // Fecha picker no mobile após inserir
+  if(window.innerWidth<769){
+    emojiPickerOpen=false;
+    document.getElementById('emoji-picker').classList.remove('open');
+    document.getElementById('emoji-toggle-btn').classList.remove('open');
+  }
+}
+
+// ══ GALERIA ═══════════════════════════════════════
+let tmpGalImg = null;
+
+function handleGalImage(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  if (file.size > 3*1024*1024) { notify('Imagem muito grande. Máx 3MB.', 'error'); return; }
+  const reader = new FileReader();
+  reader.onload = async function(e) {
+    const b64 = e.target.result;
+    const prev = document.getElementById('gal-img-preview');
+    prev.src = b64; prev.style.display = 'block';
+    if (API_URL) {
+      notify('📤 Enviando para a nuvem...', 'info');
+      const url = await uploadImageToAPI(b64, file.name);
+      tmpGalImg = url;
+      if (url !== b64) { prev.src = url; notify('✅ Imagem salva na nuvem!', 'success'); }
+    } else { tmpGalImg = b64; }
+  };
+  reader.readAsDataURL(file);
+}
+
+async function addGalleryImage() {
+  if (!tmpGalImg) { notify('Selecione uma imagem primeiro.', 'error'); return; }
+  const title = document.getElementById('gal-title').value.trim();
+  const newImg = { id: Date.now(), title: title || '', url: tmpGalImg, createdAt: new Date().toISOString() };
+  const gal = getGallery(); gal.push(newImg); save('cal2_gallery', gal);
+  apiPost('addGallery', newImg);
+  tmpGalImg = null;
+  document.getElementById('gal-title').value = '';
+  document.getElementById('gal-img-preview').style.display = 'none';
+  renderGallery(); renderAdminGallery();
+  notify('✓ Imagem adicionada à galeria!', 'success');
+}
+
+function deleteGalleryImage(id) {
+  if (!confirm('Remover esta imagem da galeria?')) return;
+  save('cal2_gallery', getGallery().filter(g => g.id !== id));
+  apiPost('deleteGallery', { id });
+  renderGallery(); renderAdminGallery();
+  notify('Imagem removida.', 'error');
+}
+
+function renderGallery() {
+  const gal = getGallery();
+  const section = document.getElementById('galeria-section');
+  const grid = document.getElementById('galeria-grid');
+  if (!section || !grid) return;
+  if (!gal.length) { section.style.display = 'none'; return; }
+  section.style.display = 'block';
+  grid.innerHTML = gal.map(g => `
+    <div class="galeria-item" onclick="openLightbox('${g.url}')">
+      <img src="${g.url}" alt="${escHtml(g.title||'')}">
+    </div>`).join('');
+}
+
+function renderAdminGallery() {
+  const grid = document.getElementById('admin-galeria-grid');
+  if (!grid) return;
+  const gal = getGallery();
+  if (!gal.length) { grid.innerHTML = '<div class="galeria-empty">Nenhuma imagem na galeria ainda.</div>'; return; }
+  grid.innerHTML = gal.map(g => `
+    <div class="galeria-item">
+      <img src="${g.url}" alt="${escHtml(g.title||'')}">
+      <button class="galeria-item-del" onclick="event.stopPropagation();deleteGalleryImage(${g.id})" title="Remover">🗑</button>
+    </div>`).join('');
+}
+
+function openLightbox(url) {
+  document.getElementById('galeria-lightbox-img').src = url;
+  document.getElementById('galeria-lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+  document.getElementById('galeria-lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+
+// ══ INIT ═════════════════════════════════════════
+seedData();
+injectForms();
+renderCalendar();
+renderGallery();
+initChat(); // Configura UI do chat (sem polling ainda)
+if (API_URL) {
+  syncFromAPI();                                             // Sincroniza eventos
+  chatPollInterval = setInterval(loadChatMessages, 8000);   // UM único poll a cada 8s
+}
+</script>
+</body>
+</html>
